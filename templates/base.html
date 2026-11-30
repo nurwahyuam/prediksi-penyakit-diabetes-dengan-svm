@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DiabetesSVM{% endblock %} · Deteksi Status Diabetes dengan SVM</title>
+  <meta name="description" content="Demo penelitian deteksi status diabetes dengan Support Vector Machine berdasarkan data BRFSS 2015.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke konten</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="{{ url_for('beranda') }}" aria-label="DiabetesSVM, ke beranda">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3c4.8 6.3 9 10.4 9 15.2A9 9 0 0 1 7 18.2C7 13.4 11.2 9.3 16 3z" fill="currentColor"/><path d="M12.2 18.5a4 4 0 0 0 3.5 3.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span>Diabetes<b>SVM</b></span>
+    </a>
+    <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Navigasi utama">
+      <a href="{{ url_for('beranda') }}" {% if active == 'beranda' %}aria-current="page"{% endif %}>Beranda</a>
+      <a href="{{ url_for('periksa') }}" {% if active == 'periksa' %}aria-current="page"{% endif %}>Periksa</a>
+      <a href="{{ url_for('tentang') }}" {% if active == 'tentang' %}aria-current="page"{% endif %}>Tentang penelitian</a>
+      <a class="btn btn-sm" href="{{ url_for('periksa') }}">Mulai periksa</a>
+    </nav>
+  </div>
+</header>
+
+<main id="isi">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="brand-foot">Diabetes<b>SVM</b></p>
+      <p class="muted">Demo penelitian “Deteksi Penyakit Diabetes Menggunakan Algoritma Support Vector Machine (SVM)” dengan data BRFSS 2015.</p>
+    </div>
+    <div>
+      <p class="foot-h">Halaman</p>
+      <p><a href="{{ url_for('beranda') }}">Beranda</a><br><a href="{{ url_for('periksa') }}">Periksa</a><br><a href="{{ url_for('tentang') }}">Tentang penelitian</a></p>
+    </div>
+    <div>
+      <p class="foot-h">Perhatian</p>
+      <p class="muted">Hanya untuk penelitian dan edukasi. Bukan diagnosis medis dan tidak menggantikan pemeriksaan oleh tenaga kesehatan.</p>
+    </div>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
