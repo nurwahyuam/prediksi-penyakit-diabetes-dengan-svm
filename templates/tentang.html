@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Tentang penelitian{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">Tentang penelitian</p>
+    <h1>Deteksi penyakit diabetes dengan Support Vector Machine</h1>
+    <p class="lead">Penelitian ini membangun dan mengevaluasi model SVM untuk mengklasifikasikan status diabetes dari indikator kesehatan pada data BRFSS 2015.</p>
+  </div>
+</section>
+
+<div class="wrap narrow prose">
+  <h2>Latar belakang</h2>
+  <p>Federasi Diabetes Internasional memperkirakan sekitar 589 juta orang dewasa berusia 20–79 tahun hidup dengan diabetes pada 2025, dan sekitar 252 juta di antaranya belum terdiagnosis (IDF, 2025). Deteksi dini dari data kesehatan yang mudah dikumpulkan dapat membantu menyaring individu berisiko, tetapi datanya sangat tidak seimbang sehingga penilaian model harus hati-hati.</p>
+
+  <h2>Dataset</h2>
+  <p>Data berasal dari <em>Diabetes Health Indicators Dataset</em> (BRFSS 2015) dengan <strong>{{ stats.baris }}</strong> baris dan <strong>{{ stats.fitur }}</strong> fitur. Target <code>Diabetes_012</code> memiliki tiga kelas dengan distribusi berikut.</p>
+  <div class="dist" role="img" aria-label="Distribusi kelas">
+    {% for k in stats.kelas %}
+    <div class="dist-row"><span>{{ k.nama }}</span><span class="dist-bar"><i class="t-{{ k.tone }}" style="width: {{ [k.persen, 1.2]|max }}%"></i></span><b>{{ k.persen|string|replace('.', ',') }}%</b><small>{{ k.jumlah }}</small></div>
+    {% endfor %}
+  </div>
+  <p class="muted small">Prediabetes sangat sedikit. Karena itu <em>accuracy</em> saja menyesatkan: model yang selalu menebak “tidak diabetes” sudah mencapai sekitar 84%.</p>
+
+  <h2>Metode</h2>
+  <ol class="timeline">
+    <li><b>Dataset</b> BRFSS 2015</li>
+    <li><b>Eksplorasi data</b> tipe data, missing value, duplikat, distribusi kelas, korelasi</li>
+    <li><b>Pembersihan dan definisi target</b> tiga kelas atau biner</li>
+    <li><b>Pembagian data</b> 80:20 berstrata, data uji dikunci</li>
+    <li><b>Pipeline</b> StandardScaler lalu SVM; SMOTE opsional hanya pada data latih</li>
+    <li><b>Baseline</b> prediktor mayoritas, LinearSVC, SVC RBF</li>
+    <li><b>Penyetelan hyperparameter</b> GridSearchCV dengan validasi silang berstrata</li>
+    <li><b>Evaluasi</b> accuracy, balanced accuracy, precision, recall, F1, confusion matrix</li>
+    <li><b>Analisis</b> perbandingan model dan kesimpulan</li>
+  </ol>
+
+  {% if info %}
+  <h2>Model yang aktif pada aplikasi</h2>
+  <p><strong>{{ info.nama }}</strong></p>
+  {% if info.metrik %}<ul class="metrics">{% for k, v in info.metrik %}<li><span>{{ k }}</span><b>{{ v }}</b></li>{% endfor %}</ul>{% endif %}
+  {% endif %}
+
+  <h2 id="keterbatasan">Keterbatasan</h2>
+  <ul class="ul">
+    <li><strong>Bukan alat diagnosis.</strong> Hasil adalah perkiraan statistik dan perlu dikonfirmasi oleh tenaga kesehatan.</li>
+    <li><strong>Prediabetes sulit dideteksi.</strong> Pada eksperimen baseline, <em>recall</em> prediabetes paling tinggi hanya 0,207 dengan presisi yang sangat rendah.</li>
+    <li><strong>Data survei swalaporan dari Amerika Serikat.</strong> Jawaban dapat bias dan populasinya berbeda dengan populasi lain.</li>
+    <li><strong>Fitur terbatas.</strong> Model tidak memakai hasil laboratorium, riwayat keluarga, atau gejala klinis.</li>
+    <li><strong>Pelatihan SVM berkernel memakai subsampel</strong> karena keterbatasan komputasi, dan pembagian data dilakukan satu kali.</li>
+  </ul>
+
+  <h2>Rujukan</h2>
+  <ul class="refs">
+    <li>Chawla, N. V., et al. (2002). SMOTE. <em>Journal of Artificial Intelligence Research, 16</em>, 321–357. <a href="https://doi.org/10.1613/jair.953">doi:10.1613/jair.953</a></li>
+    <li>Chowdhury, M. M., et al. (2024). <em>Healthcare Analytics, 5</em>, 100297. <a href="https://doi.org/10.1016/j.health.2023.100297">doi:10.1016/j.health.2023.100297</a></li>
+    <li>Cortes, C., &amp; Vapnik, V. (1995). Support-vector networks. <em>Machine Learning, 20</em>(3), 273–297. <a href="https://doi.org/10.1007/BF00994018">doi:10.1007/BF00994018</a></li>
+    <li>International Diabetes Federation. (2025). <em>IDF Diabetes Atlas</em> (11th ed.). <a href="https://diabetesatlas.org/">diabetesatlas.org</a></li>
+    <li>Pechprasarn, S., et al. (2025). <em>Journal of Current Science and Technology, 15</em>(1), Article 75. <a href="https://doi.org/10.59796/jcst.V15N1.2025.75">doi:10.59796/jcst.V15N1.2025.75</a></li>
+  </ul>
+  <p class="muted small">Daftar lengkap rujukan tersedia pada naskah penelitian.</p>
+</div>
+{% endblock %}
