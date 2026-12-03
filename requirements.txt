@@ -3,3 +3,4 @@ scikit-learn   # SAMAKAN versinya dengan notebook pelatihan (tercetak di sel Bag
 joblib
 numpy
 pandas
+imbalanced-learn

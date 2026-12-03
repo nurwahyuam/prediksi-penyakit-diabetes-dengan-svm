@@ -19,6 +19,7 @@
     <nav id="menu" class="menu" aria-label="Navigasi utama">
       <a href="{{ url_for('beranda') }}" {% if active == 'beranda' %}aria-current="page"{% endif %}>Beranda</a>
       <a href="{{ url_for('periksa') }}" {% if active == 'periksa' %}aria-current="page"{% endif %}>Periksa</a>
+      {% if allow_train %}<a href="{{ url_for('latih') }}" {% if active == 'latih' %}aria-current="page"{% endif %}>Latih model</a>{% endif %}
       <a href="{{ url_for('tentang') }}" {% if active == 'tentang' %}aria-current="page"{% endif %}>Tentang penelitian</a>
       <a class="btn btn-sm" href="{{ url_for('periksa') }}">Mulai periksa</a>
     </nav>
@@ -37,7 +38,7 @@
     </div>
     <div>
       <p class="foot-h">Halaman</p>
-      <p><a href="{{ url_for('beranda') }}">Beranda</a><br><a href="{{ url_for('periksa') }}">Periksa</a><br><a href="{{ url_for('tentang') }}">Tentang penelitian</a></p>
+      <p><a href="{{ url_for('beranda') }}">Beranda</a><br><a href="{{ url_for('periksa') }}">Periksa</a><br>{% if allow_train %}<a href="{{ url_for('latih') }}">Latih model</a><br>{% endif %}<a href="{{ url_for('tentang') }}">Tentang penelitian</a></p>
     </div>
     <div>
       <p class="foot-h">Perhatian</p>

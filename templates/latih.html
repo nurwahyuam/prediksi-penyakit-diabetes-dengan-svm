@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Latih model{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <p class="eyebrow">Latih model</p>
+    <h1>Latih model SVM langsung dari aplikasi</h1>
+    <p class="lead">Seluruh tahap pelatihan berjalan di Python pada komputer ini: split berstrata, baseline, SMOTE, tuning, evaluasi, lalu menyimpan model terbaik.</p>
+  </div>
+</section>
+
+<div class="wrap narrow lat">
+  {% if load_error %}<div class="alert" role="alert"><strong>Model saat ini belum dapat dipakai.</strong><br>{{ load_error }}</div>{% endif %}
+  {% if info %}<div class="ok-note">Model aktif: <strong>{{ info.nama }}</strong>
+    {% for k, v in info.metrik %}{% if k == 'Macro-F1' %} · Macro-F1 {{ v }}{% endif %}{% endfor %}
+    {% for w in info.peringatan %}<br><span class="warn">{{ w }}</span>{% endfor %}</div>{% endif %}
+
+  <section class="panel">
+    <h2>1. Dataset</h2>
+    <p id="ds-status" class="muted">Memeriksa dataset…</p>
+    <form id="ds-form" class="inline" enctype="multipart/form-data">
+      <input type="file" id="ds-file" accept=".csv,.zip" aria-label="Berkas dataset">
+      <button type="submit" class="btn btn-sm btn-ghost-s">Unggah dataset</button>
+    </form>
+    <p class="muted small">Gunakan berkas diabetes_012_health_indicators_BRFSS2015 (.csv atau .zip). Berkas tersimpan di folder <code>data/</code> pada komputer Anda. Anda juga bisa menyalinnya ke folder itu secara manual.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Pengaturan pelatihan</h2>
+    <div class="presets-r" role="radiogroup" aria-label="Preset">
+      {% for key, p in presets.items() %}
+      <label class="preset"><input type="radio" name="preset" value="{{ key }}" {% if key == 'cepat' %}checked{% endif %}>
+        <span><b>{{ p.label }}</b><small>{{ p.desc }}</small></span></label>
+      {% endfor %}
+    </div>
+    <div class="opts">
+      <label>Tugas klasifikasi
+        <select id="o-task"><option value="multiclass">Tiga kelas (tidak diabetes, prediabetes, diabetes)</option><option value="binary">Biner (diabetes vs bukan)</option></select></label>
+      <label>Pilih model aplikasi berdasarkan
+        <select id="o-select">{% for o in select_options %}<option value="{{ o }}">{{ o.replace('_', ' ') }}</option>{% endfor %}</select></label>
+      <label class="chk"><input type="checkbox" id="o-dup"> Buang baris duplikat</label>
+      <label class="chk"><input type="checkbox" id="o-smote" checked> Jalankan eksperimen SMOTE</label>
+      <label class="chk"><input type="checkbox" id="o-tune" checked> Jalankan tuning (hanya preset Standar/Lengkap)</label>
+    </div>
+    <p class="muted small">SMOTE membutuhkan paket <code>imbalanced-learn</code>. Jika belum terpasang, bagian SMOTE dilewati dan dicatat di log. Lamanya pelatihan bergantung komputer; tuning adalah tahap paling lama.</p>
+    <div class="row">
+      <button id="btn-start" class="btn" type="button">Mulai latih</button>
+      <button id="btn-cancel" class="btn btn-ghost-s" type="button" hidden>Batalkan</button>
+    </div>
+  </section>
+
+  <section class="panel" id="run" hidden>
+    <h2>3. Proses</h2>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prog-bar" style="width:0%"></i></div>
+    <p id="prog-text" class="muted small">Menunggu…</p>
+    <pre id="log" class="log" aria-live="polite"></pre>
+  </section>
+
+  <section class="panel" id="res" hidden>
+    <h2>4. Hasil pada data uji</h2>
+    <p id="res-chosen"></p>
+    <div class="tbl-wrap"><table id="res-table" class="rtable"></table></div>
+    <p class="muted small">Metrik dihitung pada data uji yang tidak dipakai saat pelatihan. File lengkap tersimpan di folder <code>hasil/</code>. Angka dari satu kali pembagian data; jangan dibaca sebagai kinerja pada populasi lain.</p>
+    <p><a class="btn btn-sm" href="{{ url_for('periksa') }}">Coba model di halaman Periksa</a></p>
+  </section>
+</div>
+<script src="{{ url_for('static', filename='latih.js') }}" defer></script>
+{% endblock %}
