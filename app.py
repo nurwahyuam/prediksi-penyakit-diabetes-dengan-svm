@@ -116,15 +116,21 @@ def parse_inputs(values):
 
 
 TONE_NOTES = {
-    "ok": "Model memprediksi kelas ini, tetapi hasil ini tidak menyingkirkan kemungkinan diabetes. Model dapat melewatkan kasus, terutama prediabetes.",
-    "warn": "Prediksi prediabetes bersifat tidak pasti karena kelas ini sangat jarang pada data pelatihan dan sulit dikenali model. Konfirmasikan dengan pemeriksaan gula darah oleh tenaga kesehatan.",
-    "bad": "Prediksi ini bukan diagnosis. Diagnosis diabetes memerlukan pemeriksaan laboratorium oleh tenaga kesehatan, misalnya gula darah atau HbA1c.",
+    ("multiclass", "ok"): "Model memprediksi kelas ini, tetapi hasil ini tidak menyingkirkan kemungkinan diabetes. Model dapat melewatkan kasus, terutama prediabetes.",
+    ("multiclass", "warn"): "Prediksi prediabetes bersifat tidak pasti karena kelas ini sangat jarang pada data pelatihan dan sulit dikenali model. Konfirmasikan dengan pemeriksaan gula darah oleh tenaga kesehatan.",
+    ("multiclass", "bad"): "Prediksi ini bukan diagnosis. Diagnosis diabetes memerlukan pemeriksaan laboratorium oleh tenaga kesehatan, misalnya gula darah atau HbA1c.",
+    ("binary", "ok"): "Model tidak memperkirakan Anda termasuk kelas diabetes. Ini bukan jaminan: model dapat melewatkan kasus, dan model ini tidak membedakan prediabetes.",
+    ("binary", "bad"): "Model memperkirakan Anda termasuk kelas diabetes. Ini bukan diagnosis: sebagian besar tanda positif model dapat keliru, sehingga perlu pemeriksaan gula darah atau HbA1c oleh tenaga kesehatan.",
+    ("binary_risiko", "ok"): "Model tidak memperkirakan Anda berisiko. Ini bukan jaminan, dan model dapat melewatkan kasus.",
+    ("binary_risiko", "warn"): "Model memperkirakan Anda berisiko (prediabetes atau diabetes). Ini bukan diagnosis; konfirmasikan dengan pemeriksaan gula darah atau HbA1c oleh tenaga kesehatan.",
 }
 
 
 def tone_for(task, kelas):
     if task == "binary":
         return "ok" if kelas == 0 else "bad"
+    if task == "binary_risiko":
+        return "ok" if kelas == 0 else "warn"
     return {0: "ok", 1: "warn", 2: "bad"}.get(kelas, "ok")
 
 
@@ -158,7 +164,7 @@ def model_info():
         return None
     m = BUNDLE.get("metrics") or {}
     shown = []
-    for key, text in [("Accuracy", "Accuracy"), ("Balanced_Acc", "Balanced accuracy"), ("Macro_F1", "Macro-F1")]:
+    for key, text in [("Accuracy", "Accuracy"), ("Balanced_Acc", "Balanced accuracy"), ("Macro_F1", "Macro-F1"), ("ROC_AUC", "ROC-AUC")]:
         if key in m:
             shown.append((text, f"{m[key]:.3f}"))
     for key, val in m.items():
@@ -167,6 +173,7 @@ def model_info():
     rp = m.get("Recall_Prediabetes")
     return {"nama": BUNDLE.get("model_name", "-"), "task": BUNDLE.get("task", "-"), "metrik": shown,
             "recall_pre": (f"{rp:.3f}".replace(".", ",") if isinstance(rp, (int, float)) else None),
+            "tiga_kelas": BUNDLE.get("task") == "multiclass",
             "peringatan": BUNDLE.get("_warnings", [])}
 
 
@@ -213,7 +220,7 @@ def periksa():
                 try:
                     result = predict_row(row)
                     result["tone"] = tone_for(BUNDLE.get("task"), result["kelas"])
-                    result["catatan"] = TONE_NOTES[result["tone"]]
+                    result["catatan"] = TONE_NOTES[(BUNDLE.get("task", "multiclass"), result["tone"])]
                 except Exception as exc:
                     errors["_model"] = f"Prediksi gagal: {exc}"
     return page("periksa.html", "periksa", features=FEATURES, groups=GROUPS, values=values, errors=errors,

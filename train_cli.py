@@ -3,7 +3,7 @@
 Contoh:
   python train_cli.py --preset cepat
   python train_cli.py --preset standar --data "C:\\data\\diabetes_012_health_indicators_BRFSS2015.csv"
-  python train_cli.py --preset standar --task binary --select-by Balanced_Acc
+  python train_cli.py --preset standar --task multiclass --select-by Balanced_Acc
 Hasil: model/svm_diabetes_app.joblib dan folder hasil/ (CSV perbandingan, ringkasan.json).
 """
 import argparse
@@ -17,7 +17,7 @@ def main():
     ap = argparse.ArgumentParser(description="Pelatihan SVM deteksi diabetes (BRFSS 2015)")
     ap.add_argument("--preset", default="standar", choices=list(PRESETS))
     ap.add_argument("--data", default="", help="Path CSV/ZIP; kosong = cari di folder data/")
-    ap.add_argument("--task", choices=["multiclass", "binary"])
+    ap.add_argument("--task", choices=["binary", "multiclass", "binary_risiko"], help="binary = diabetes vs sisanya (utama, bawaan)")
     ap.add_argument("--drop-duplicates", action="store_true")
     ap.add_argument("--no-smote", action="store_true")
     ap.add_argument("--no-tuning", action="store_true")

@@ -35,13 +35,18 @@
     </div>
     <div class="opts">
       <label>Tugas klasifikasi
-        <select id="o-task"><option value="multiclass">Tiga kelas (tidak diabetes, prediabetes, diabetes)</option><option value="binary">Biner (diabetes vs bukan)</option></select></label>
+        <select id="o-task">
+          <option value="binary">Biner: diabetes vs sisanya (utama, disarankan)</option>
+          <option value="multiclass">Tiga kelas: tidak diabetes, prediabetes, diabetes (pembanding)</option>
+          <option value="binary_risiko">Biner: berisiko (prediabetes+diabetes) vs sehat (perlu justifikasi klinis)</option>
+        </select></label>
       <label>Pilih model aplikasi berdasarkan
         <select id="o-select">{% for o in select_options %}<option value="{{ o }}">{{ o.replace('_', ' ') }}</option>{% endfor %}</select></label>
       <label class="chk"><input type="checkbox" id="o-dup"> Buang baris duplikat</label>
       <label class="chk"><input type="checkbox" id="o-smote" checked> Jalankan eksperimen SMOTE</label>
       <label class="chk"><input type="checkbox" id="o-tune" checked> Jalankan tuning (hanya preset Standar/Lengkap)</label>
     </div>
+    <p class="muted small">Prediabetes sulit dipisahkan dari 21 fitur ini: pada uji awal, tiga model berbeda sama-sama memberi AUC prediabetes sekitar 0,70. Karena itu target biner disarankan sebagai eksperimen utama, dan tiga kelas dipertahankan sebagai pembanding. Pelatihan juga menjalankan model pembanding (Logistic Regression dan gradient boosting) agar temuan ini dapat Anda periksa sendiri.</p>
     <p class="muted small">SMOTE membutuhkan paket <code>imbalanced-learn</code>. Jika belum terpasang, bagian SMOTE dilewati dan dicatat di log. Lamanya pelatihan bergantung komputer; tuning adalah tahap paling lama.</p>
     <div class="row">
       <button id="btn-start" class="btn" type="button">Mulai latih</button>

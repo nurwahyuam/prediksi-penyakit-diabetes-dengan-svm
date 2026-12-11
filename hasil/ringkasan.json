@@ -2,16 +2,17 @@
  "results": [
   {
    "Model": "Baseline mayoritas",
-   "N_latih": 183824,
-   "Accuracy": 0.8271210044171726,
+   "Jenis": "Baseline",
+   "N_latih": 202944,
+   "Accuracy": 0.8424195837275308,
    "Balanced_Acc": 0.3333333333333333,
-   "Macro_F1": 0.3017939160086857,
-   "Weighted_F1": 0.7488602608082879,
+   "Macro_F1": 0.3048236464584871,
+   "Weighted_F1": 0.7703682280796001,
    "Waktu_latih_dtk": 0.0,
    "Waktu_prediksi_dtk": 0.0,
-   "Precision_Tidak_diabetes": 0.8271210044171726,
+   "Precision_Tidak_diabetes": 0.8424195837275308,
    "Recall_Tidak_diabetes": 1.0,
-   "F1_Tidak_diabetes": 0.9053817480260572,
+   "F1_Tidak_diabetes": 0.9144709393754613,
    "Precision_Prediabetes": 0.0,
    "Recall_Prediabetes": 0.0,
    "F1_Prediabetes": 0.0,
@@ -20,7 +21,7 @@
    "F1_Diabetes": 0.0,
    "Confusion_matrix": [
     [
-     38012,
+     42741,
      0,
      0
     ],
@@ -30,7 +31,7 @@
      0
     ],
     [
-     7019,
+     7069,
      0,
      0
     ]
@@ -38,412 +39,550 @@
   },
   {
    "Model": "LinearSVC cw=None (latih penuh)",
-   "N_latih": 183824,
-   "Accuracy": 0.8323867963531127,
-   "Balanced_Acc": 0.3593850390428917,
-   "Macro_F1": 0.35372230641038643,
-   "Weighted_F1": 0.7740770412005438,
-   "Waktu_latih_dtk": 1.6004002094268799,
-   "Waktu_prediksi_dtk": 0.02127242088317871,
-   "Precision_Tidak_diabetes": 0.8376026528386709,
-   "Recall_Tidak_diabetes": 0.9901083868252131,
-   "F1_Tidak_diabetes": 0.9074929169931882,
+   "Jenis": "SVM",
+   "N_latih": 202944,
+   "Accuracy": 0.8458688111005992,
+   "Balanced_Acc": 0.3587442489099563,
+   "Macro_F1": 0.3552123417301485,
+   "Weighted_F1": 0.7923447721062831,
+   "Waktu_latih_dtk": 3.396089553833008,
+   "Waktu_prediksi_dtk": 0.04030728340148926,
+   "Precision_Tidak_diabetes": 0.8520472900847919,
+   "Recall_Tidak_diabetes": 0.989799022016331,
+   "F1_Tidak_diabetes": 0.915771928305481,
    "Precision_Prediabetes": 0.0,
    "Recall_Prediabetes": 0.0,
    "F1_Prediabetes": 0.0,
-   "Precision_Diabetes": 0.603515625,
-   "Recall_Diabetes": 0.08804673030346204,
-   "F1_Diabetes": 0.1536740022379709,
+   "Precision_Diabetes": 0.5631336405529954,
+   "Recall_Diabetes": 0.08643372471353798,
+   "F1_Diabetes": 0.14986509688496444,
+   "AUC_Tidak_diabetes": 0.815569124785956,
+   "PRAUC_Tidak_diabetes": 0.9579712411280132,
+   "AUC_Prediabetes": 0.707988227835971,
+   "PRAUC_Prediabetes": 0.03589027586466707,
+   "AUC_Diabetes": 0.8199688583743667,
+   "PRAUC_Diabetes": 0.3987099347411382,
+   "ROC_AUC": 0.7811754036654314,
+   "PR_AUC": 0.4641904839112729,
    "Confusion_matrix": [
     [
-     37636,
+     42305,
      0,
-     376
+     436
     ],
     [
-     896,
+     888,
      0,
-     30
+     38
     ],
     [
-     6401,
+     6458,
      0,
-     618
+     611
     ]
    ]
   },
   {
    "Model": "LinearSVC cw=balanced (latih penuh)",
-   "N_latih": 183824,
-   "Accuracy": 0.8094087951781013,
-   "Balanced_Acc": 0.4562284443476056,
-   "Macro_F1": 0.44871241046869265,
-   "Weighted_F1": 0.8042980558472803,
-   "Waktu_latih_dtk": 1.8310317993164062,
-   "Waktu_prediksi_dtk": 0.015178918838500977,
-   "Precision_Tidak_diabetes": 0.8871424080477838,
-   "Recall_Tidak_diabetes": 0.8908765652951699,
-   "F1_Tidak_diabetes": 0.8890055654730652,
-   "Precision_Prediabetes": 0.1111111111111111,
-   "Recall_Prediabetes": 0.0032397408207343412,
-   "F1_Prediabetes": 0.0062959076600209865,
-   "Precision_Diabetes": 0.42936323794792475,
-   "Recall_Diabetes": 0.47456902692691266,
-   "F1_Diabetes": 0.4508357582729918,
+   "Jenis": "SVM",
+   "N_latih": 202944,
+   "Accuracy": 0.818531220435194,
+   "Balanced_Acc": 0.4571734979253819,
+   "Macro_F1": 0.44669974520410854,
+   "Weighted_F1": 0.815882362303011,
+   "Waktu_latih_dtk": 3.299428939819336,
+   "Waktu_prediksi_dtk": 0.02887129783630371,
+   "Precision_Tidak_diabetes": 0.8984060461940527,
+   "Recall_Tidak_diabetes": 0.8927727474790014,
+   "F1_Tidak_diabetes": 0.8955805384091816,
+   "Precision_Prediabetes": 0.06666666666666667,
+   "Recall_Prediabetes": 0.0021598272138228943,
+   "F1_Prediabetes": 0.0041841004184100415,
+   "Precision_Diabetes": 0.4092068504797765,
+   "Recall_Diabetes": 0.47658791908332154,
+   "F1_Diabetes": 0.440334596784734,
+   "AUC_Tidak_diabetes": 0.8156873522074926,
+   "PRAUC_Tidak_diabetes": 0.9580158802524864,
+   "AUC_Prediabetes": 0.7075256276225467,
+   "PRAUC_Prediabetes": 0.03574646331915827,
+   "AUC_Diabetes": 0.8201453506736931,
+   "PRAUC_Diabetes": 0.39906409905302426,
+   "ROC_AUC": 0.7811194435012441,
+   "PR_AUC": 0.4642754808748897,
    "Confusion_matrix": [
     [
-     33864,
-     14,
-     4134
+     38158,
+     21,
+     4562
     ],
     [
-     630,
-     3,
-     293
+     622,
+     2,
+     302
     ],
     [
-     3678,
-     10,
-     3331
+     3693,
+     7,
+     3369
     ]
    ]
   },
   {
    "Model": "SVC RBF cw=None (latih 20,000)",
+   "Jenis": "SVM",
    "N_latih": 20000,
-   "Accuracy": 0.8318645690536807,
-   "Balanced_Acc": 0.354876549833262,
-   "Macro_F1": 0.345550368535184,
-   "Weighted_F1": 0.7703234506148969,
-   "Waktu_latih_dtk": 22.54257869720459,
-   "Waktu_prediksi_dtk": 53.01577425003052,
-   "Precision_Tidak_diabetes": 0.8359482338341533,
-   "Recall_Tidak_diabetes": 0.9923971377459749,
-   "F1_Tidak_diabetes": 0.9074791310832592,
+   "Accuracy": 0.8476229895931883,
+   "Balanced_Acc": 0.3667190879600721,
+   "Macro_F1": 0.3683731253838771,
+   "Weighted_F1": 0.7984004646515664,
+   "Waktu_latih_dtk": 44.74246859550476,
+   "Waktu_prediksi_dtk": 56.70317459106445,
+   "Precision_Tidak_diabetes": 0.8550909606579961,
+   "Recall_Tidak_diabetes": 0.9875529351208442,
+   "F1_Tidak_diabetes": 0.9165608069226844,
    "Precision_Prediabetes": 0.0,
    "Recall_Prediabetes": 0.0,
    "F1_Prediabetes": 0.0,
-   "Precision_Diabetes": 0.6101083032490975,
-   "Recall_Diabetes": 0.07223251175381108,
-   "F1_Diabetes": 0.12917197452229298,
+   "Precision_Diabetes": 0.5793304221251819,
+   "Recall_Diabetes": 0.1126043287593719,
+   "F1_Diabetes": 0.18855856922894706,
+   "AUC_Tidak_diabetes": 0.7089843768461603,
+   "PRAUC_Tidak_diabetes": 0.90430417287908,
+   "AUC_Prediabetes": 0.4983541886815687,
+   "PRAUC_Prediabetes": 0.01920250563977549,
+   "AUC_Diabetes": 0.7163790455008129,
+   "PRAUC_Diabetes": 0.3578048476009079,
+   "ROC_AUC": 0.6412392036761806,
+   "PR_AUC": 0.42710384203992113,
    "Confusion_matrix": [
     [
-     37723,
+     42209,
      0,
-     289
+     532
     ],
     [
-     891,
+     880,
      0,
-     35
+     46
     ],
     [
-     6512,
+     6273,
      0,
-     507
+     796
     ]
    ]
   },
   {
    "Model": "SVC RBF cw=balanced (latih 20,000)",
+   "Jenis": "SVM",
    "N_latih": 20000,
-   "Accuracy": 0.6521313401658072,
-   "Balanced_Acc": 0.48376259879983513,
-   "Macro_F1": 0.41940891633717675,
-   "Weighted_F1": 0.7119367702489634,
-   "Waktu_latih_dtk": 47.319215059280396,
-   "Waktu_prediksi_dtk": 91.33977627754211,
-   "Precision_Tidak_diabetes": 0.933617114968258,
-   "Recall_Tidak_diabetes": 0.6693149531726823,
-   "F1_Tidak_diabetes": 0.7796760798614836,
-   "Precision_Prediabetes": 0.026618049225159528,
-   "Recall_Prediabetes": 0.15766738660907129,
-   "F1_Prediabetes": 0.04554671658087662,
-   "Precision_Diabetes": 0.3314424022388624,
-   "Recall_Diabetes": 0.6243054566177518,
-   "F1_Diabetes": 0.43300395256916996,
+   "Accuracy": 0.6561218858404289,
+   "Balanced_Acc": 0.49174036276272587,
+   "Macro_F1": 0.417529702044569,
+   "Weighted_F1": 0.721964338385227,
+   "Waktu_latih_dtk": 36.052151679992676,
+   "Waktu_prediksi_dtk": 98.76435852050781,
+   "Precision_Tidak_diabetes": 0.940359663100387,
+   "Recall_Tidak_diabetes": 0.6765634870499052,
+   "F1_Tidak_diabetes": 0.7869427964948565,
+   "Precision_Prediabetes": 0.027342637425234975,
+   "Recall_Prediabetes": 0.20734341252699784,
+   "F1_Prediabetes": 0.04831404126824358,
+   "Precision_Diabetes": 0.3224562215536527,
+   "Recall_Diabetes": 0.5913141887112746,
+   "F1_Diabetes": 0.41733226837060705,
+   "AUC_Tidak_diabetes": 0.7799914033447152,
+   "PRAUC_Tidak_diabetes": 0.9483643368781314,
+   "AUC_Prediabetes": 0.5491785090037608,
+   "PRAUC_Prediabetes": 0.022260333395471343,
+   "AUC_Diabetes": 0.7589417249607697,
+   "PRAUC_Diabetes": 0.3301334018330153,
+   "ROC_AUC": 0.6960372124364153,
+   "PR_AUC": 0.43358602403553936,
    "Confusion_matrix": [
     [
-     25442,
-     4185,
-     8385
+     28917,
+     5459,
+     8365
     ],
     [
-     326,
-     146,
-     454
+     316,
+     192,
+     418
     ],
     [
-     1483,
-     1154,
-     4382
+     1518,
+     1371,
+     4180
     ]
    ]
   },
   {
    "Model": "LinearSVC + SMOTE rasio 0.25 (latih penuh)",
-   "N_latih": 183824,
-   "Accuracy": 0.8317340122288226,
-   "Balanced_Acc": 0.3971486848450753,
-   "Macro_F1": 0.40789971215209003,
-   "Weighted_F1": 0.7975602416591516,
-   "Waktu_latih_dtk": 4.394656419754028,
-   "Waktu_prediksi_dtk": 0.0134735107421875,
-   "Precision_Tidak_diabetes": 0.8546697463894916,
-   "Recall_Tidak_diabetes": 0.9636956750499842,
-   "F1_Tidak_diabetes": 0.9059142111706008,
-   "Precision_Prediabetes": 0.027777777777777776,
-   "Recall_Prediabetes": 0.0010799136069114472,
-   "F1_Prediabetes": 0.002079002079002079,
-   "Precision_Diabetes": 0.5199346405228759,
-   "Recall_Diabetes": 0.22667046587833026,
-   "F1_Diabetes": 0.31570592320666735,
+   "Jenis": "SVM",
+   "N_latih": 202944,
+   "Accuracy": 0.8406654052349417,
+   "Balanced_Acc": 0.405952130439124,
+   "Macro_F1": 0.4176943590240482,
+   "Weighted_F1": 0.8148772310231931,
+   "Waktu_latih_dtk": 4.084435224533081,
+   "Waktu_prediksi_dtk": 0.014801025390625,
+   "Precision_Tidak_diabetes": 0.8722776721024172,
+   "Recall_Tidak_diabetes": 0.9548910881823074,
+   "F1_Tidak_diabetes": 0.9117167429911761,
+   "Precision_Prediabetes": 0.046153846153846156,
+   "Recall_Prediabetes": 0.0032397408207343412,
+   "F1_Prediabetes": 0.006054490413723511,
+   "Precision_Diabetes": 0.47295208655332305,
+   "Recall_Diabetes": 0.2597255623143302,
+   "F1_Diabetes": 0.335311843667245,
+   "AUC_Tidak_diabetes": 0.8147523547412613,
+   "PRAUC_Tidak_diabetes": 0.9578008555702408,
+   "AUC_Prediabetes": 0.7023010875451988,
+   "PRAUC_Prediabetes": 0.035346827544711225,
+   "AUC_Diabetes": 0.8196394773530429,
+   "PRAUC_Diabetes": 0.3971843027160503,
+   "ROC_AUC": 0.7788976398798343,
+   "PR_AUC": 0.4634439952770008,
    "Confusion_matrix": [
     [
-     36632,
-     18,
-     1362
+     40813,
+     31,
+     1897
     ],
     [
-     818,
-     1,
-     107
+     774,
+     3,
+     149
     ],
     [
-     5411,
-     17,
-     1591
+     5202,
+     31,
+     1836
     ]
    ]
   },
   {
    "Model": "LinearSVC + SMOTE rasio 0.5 (latih penuh)",
-   "N_latih": 183824,
-   "Accuracy": 0.7861044019409448,
-   "Balanced_Acc": 0.46896856483849847,
-   "Macro_F1": 0.45846848653397715,
-   "Weighted_F1": 0.7952472542096614,
-   "Waktu_latih_dtk": 5.10197377204895,
-   "Waktu_prediksi_dtk": 0.01725149154663086,
-   "Precision_Tidak_diabetes": 0.8970778238997169,
-   "Recall_Tidak_diabetes": 0.858492055140482,
-   "F1_Tidak_diabetes": 0.8773609001330842,
-   "Precision_Prediabetes": 0.04231974921630094,
-   "Recall_Prediabetes": 0.058315334773218146,
-   "F1_Prediabetes": 0.04904632152588556,
-   "Precision_Diabetes": 0.4142581888246628,
-   "Recall_Diabetes": 0.49009830460179515,
-   "F1_Diabetes": 0.44899823794296156,
+   "Jenis": "SVM",
+   "N_latih": 202944,
+   "Accuracy": 0.7913315988647115,
+   "Balanced_Acc": 0.47712985610582065,
+   "Macro_F1": 0.45937765520156626,
+   "Weighted_F1": 0.8049793440540832,
+   "Waktu_latih_dtk": 4.548077583312988,
+   "Waktu_prediksi_dtk": 0.013169527053833008,
+   "Precision_Tidak_diabetes": 0.9097474722319071,
+   "Recall_Tidak_diabetes": 0.8546828572097049,
+   "F1_Tidak_diabetes": 0.8813559322033898,
+   "Precision_Prediabetes": 0.044089456869009586,
+   "Recall_Prediabetes": 0.07451403887688984,
+   "F1_Prediabetes": 0.055399437976716176,
+   "Precision_Diabetes": 0.3937007874015748,
+   "Recall_Diabetes": 0.5021926722308672,
+   "F1_Diabetes": 0.4413775954245928,
+   "AUC_Tidak_diabetes": 0.8135190964135697,
+   "PRAUC_Tidak_diabetes": 0.9575129065363186,
+   "AUC_Prediabetes": 0.6958294976634753,
+   "PRAUC_Prediabetes": 0.03494075142120825,
+   "AUC_Diabetes": 0.8188447177566929,
+   "PRAUC_Diabetes": 0.395462230692148,
+   "ROC_AUC": 0.7760644372779127,
+   "PR_AUC": 0.4626386295498916,
    "Confusion_matrix": [
     [
-     32633,
-     824,
-     4555
+     36530,
+     1066,
+     5145
     ],
     [
-     563,
-     54,
-     309
+     535,
+     69,
+     322
     ],
     [
-     3181,
-     398,
-     3440
+     3089,
+     430,
+     3550
     ]
    ]
   },
   {
    "Model": "LinearSVC + SMOTE rasio 1.0 (latih penuh)",
-   "N_latih": 183824,
-   "Accuracy": 0.6591596492373305,
-   "Balanced_Acc": 0.5107722419855203,
-   "Macro_F1": 0.43329509871157557,
-   "Weighted_F1": 0.7208186711924017,
-   "Waktu_latih_dtk": 6.063248634338379,
-   "Waktu_prediksi_dtk": 0.020107269287109375,
-   "Precision_Tidak_diabetes": 0.9364254298280688,
-   "Recall_Tidak_diabetes": 0.6777333473639903,
-   "F1_Tidak_diabetes": 0.7863498313569282,
-   "Precision_Prediabetes": 0.034589731658135565,
-   "Recall_Prediabetes": 0.2408207343412527,
-   "F1_Prediabetes": 0.06049098060490981,
-   "Precision_Diabetes": 0.35902991915993,
-   "Recall_Diabetes": 0.6137626442513179,
-   "F1_Diabetes": 0.45304448417288884,
+   "Jenis": "SVM",
+   "N_latih": 202944,
+   "Accuracy": 0.6764821822768843,
+   "Balanced_Acc": 0.516213598364505,
+   "Macro_F1": 0.43332448367043236,
+   "Weighted_F1": 0.7378097699423916,
+   "Waktu_latih_dtk": 6.398796796798706,
+   "Waktu_prediksi_dtk": 0.02203822135925293,
+   "Precision_Tidak_diabetes": 0.9433407149636192,
+   "Recall_Tidak_diabetes": 0.6976673451720831,
+   "F1_Tidak_diabetes": 0.802114295705505,
+   "Precision_Prediabetes": 0.03420855213803451,
+   "Recall_Prediabetes": 0.24622030237580994,
+   "F1_Prediabetes": 0.060071136872612306,
+   "Precision_Diabetes": 0.34307037958430303,
+   "Recall_Diabetes": 0.6047531475456217,
+   "F1_Diabetes": 0.4377880184331797,
+   "AUC_Tidak_diabetes": 0.8117353197061892,
+   "PRAUC_Tidak_diabetes": 0.9570906540164548,
+   "AUC_Prediabetes": 0.6761054967841079,
+   "PRAUC_Prediabetes": 0.03294533787831165,
+   "AUC_Diabetes": 0.8169823449679803,
+   "PRAUC_Diabetes": 0.3925384340423459,
+   "ROC_AUC": 0.7682743871527591,
+   "PR_AUC": 0.4608581419790374,
    "Confusion_matrix": [
     [
-     25762,
-     4965,
-     7285
+     29819,
+     5139,
+     7783
     ],
     [
-     297,
-     223,
-     406
+     295,
+     228,
+     403
     ],
     [
-     1452,
-     1259,
-     4308
+     1496,
+     1298,
+     4275
     ]
    ]
   },
   {
    "Model": "SVC RBF + SMOTE rasio 0.25 (latih 20,000)",
+   "Jenis": "SVM",
    "N_latih": 20000,
-   "Accuracy": 0.8268598907674566,
-   "Balanced_Acc": 0.38282623571083074,
-   "Macro_F1": 0.39271508861894566,
-   "Weighted_F1": 0.7883834450988216,
-   "Waktu_latih_dtk": 33.127609968185425,
-   "Waktu_prediksi_dtk": 228.42828607559204,
-   "Precision_Tidak_diabetes": 0.8503602438573804,
-   "Recall_Tidak_diabetes": 0.968746711564769,
-   "F1_Tidak_diabetes": 0.9057012150130356,
-   "Precision_Prediabetes": 0.024074074074074074,
-   "Recall_Prediabetes": 0.014038876889848811,
-   "F1_Prediabetes": 0.017735334242837655,
-   "Precision_Diabetes": 0.5504022716516801,
-   "Recall_Diabetes": 0.16569311867787434,
-   "F1_Diabetes": 0.25470871660096367,
+   "Accuracy": 0.8366840113528855,
+   "Balanced_Acc": 0.40404454402102336,
+   "Macro_F1": 0.4191072401792257,
+   "Weighted_F1": 0.8120471720525752,
+   "Waktu_latih_dtk": 28.662911891937256,
+   "Waktu_prediksi_dtk": 104.74648070335388,
+   "Precision_Tidak_diabetes": 0.872394053315106,
+   "Recall_Tidak_diabetes": 0.9555695935986523,
+   "F1_Tidak_diabetes": 0.9120895072411983,
+   "Precision_Prediabetes": 0.040051679586563305,
+   "Recall_Prediabetes": 0.03347732181425486,
+   "F1_Prediabetes": 0.036470588235294116,
+   "Precision_Diabetes": 0.5012714558169103,
+   "Recall_Diabetes": 0.2230867166501627,
+   "F1_Diabetes": 0.30876162506118454,
+   "AUC_Tidak_diabetes": 0.7242683467485609,
+   "PRAUC_Tidak_diabetes": 0.9170416238838851,
+   "AUC_Prediabetes": 0.5095513166013572,
+   "PRAUC_Prediabetes": 0.021854913877611057,
+   "AUC_Diabetes": 0.6713579429923588,
+   "PRAUC_Diabetes": 0.3133440422529978,
+   "ROC_AUC": 0.6350592021140923,
+   "PR_AUC": 0.417413526671498,
    "Confusion_matrix": [
     [
-     36824,
-     324,
-     864
+     40842,
+     456,
+     1443
     ],
     [
-     827,
-     13,
-     86
+     769,
+     31,
+     126
     ],
     [
-     5653,
-     203,
-     1163
+     5205,
+     287,
+     1577
     ]
    ]
   },
   {
    "Model": "SVC RBF + SMOTE rasio 0.5 (latih 20,000)",
+   "Jenis": "SVM",
    "N_latih": 20000,
-   "Accuracy": 0.782535848728159,
-   "Balanced_Acc": 0.4396071658334099,
-   "Macro_F1": 0.4392371245489776,
-   "Weighted_F1": 0.7877564782108392,
-   "Waktu_latih_dtk": 164.70471787452698,
-   "Waktu_prediksi_dtk": 362.3010654449463,
-   "Precision_Tidak_diabetes": 0.8821464659894698,
-   "Recall_Tidak_diabetes": 0.8727244028201621,
-   "F1_Tidak_diabetes": 0.8774101404427517,
-   "Precision_Prediabetes": 0.030267753201396973,
-   "Recall_Prediabetes": 0.056155507559395246,
-   "F1_Prediabetes": 0.039334341906202726,
-   "Precision_Diabetes": 0.4126338006935022,
-   "Recall_Diabetes": 0.38994158712067245,
-   "F1_Diabetes": 0.4009668912979783,
+   "Accuracy": 0.7899913276568906,
+   "Balanced_Acc": 0.4467531435808076,
+   "Macro_F1": 0.44170957290947727,
+   "Weighted_F1": 0.8009672924118724,
+   "Waktu_latih_dtk": 132.1158263683319,
+   "Waktu_prediksi_dtk": 233.0872519016266,
+   "Precision_Tidak_diabetes": 0.8979103178058337,
+   "Recall_Tidak_diabetes": 0.868603916614024,
+   "F1_Tidak_diabetes": 0.8830140211923365,
+   "Precision_Prediabetes": 0.026623073330219522,
+   "Recall_Prediabetes": 0.061555075593952485,
+   "F1_Prediabetes": 0.037169872839908705,
+   "Precision_Diabetes": 0.3999172299627535,
+   "Recall_Diabetes": 0.41010043853444617,
+   "F1_Diabetes": 0.40494482469618664,
+   "AUC_Tidak_diabetes": 0.7497570287482413,
+   "PRAUC_Tidak_diabetes": 0.929632179132581,
+   "AUC_Prediabetes": 0.5179738188702382,
+   "PRAUC_Prediabetes": 0.02080189835388163,
+   "AUC_Diabetes": 0.7212510784925108,
+   "PRAUC_Diabetes": 0.335023838022226,
+   "ROC_AUC": 0.6629939753703301,
+   "PR_AUC": 0.4284859718362295,
    "Confusion_matrix": [
     [
-     33174,
-     1198,
-     3640
+     37125,
+     1533,
+     4083
     ],
     [
-     618,
-     52,
-     256
+     602,
+     57,
+     267
     ],
     [
-     3814,
-     468,
-     2737
+     3619,
+     551,
+     2899
+    ]
+   ]
+  },
+  {
+   "Model": "Logistic Regression (pembanding, latih penuh)",
+   "Jenis": "Pembanding",
+   "N_latih": 202944,
+   "Accuracy": 0.6457544938505203,
+   "Balanced_Acc": 0.5241731880485004,
+   "Macro_F1": 0.42688302005302026,
+   "Weighted_F1": 0.7205897993576077,
+   "Waktu_latih_dtk": 0.9206924438476562,
+   "Waktu_prediksi_dtk": 0.022279024124145508,
+   "Precision_Tidak_diabetes": 0.9510336957980937,
+   "Recall_Tidak_diabetes": 0.662993378723006,
+   "F1_Tidak_diabetes": 0.7813116064904807,
+   "Precision_Prediabetes": 0.032588755800151074,
+   "Recall_Prediabetes": 0.326133909287257,
+   "F1_Prediabetes": 0.05925635239870499,
+   "Precision_Diabetes": 0.35329392615437333,
+   "Recall_Diabetes": 0.5833922761352384,
+   "F1_Diabetes": 0.44008110126987515,
+   "AUC_Tidak_diabetes": 0.8148049103418399,
+   "PRAUC_Tidak_diabetes": 0.957840580634731,
+   "AUC_Prediabetes": 0.6933321242752698,
+   "PRAUC_Prediabetes": 0.035207673534875576,
+   "AUC_Diabetes": 0.8193599081084162,
+   "PRAUC_Diabetes": 0.3965694315135618,
+   "ROC_AUC": 0.7758323142418421,
+   "PR_AUC": 0.46320589522772276,
+   "Confusion_matrix": [
+    [
+     28337,
+     7239,
+     7165
+    ],
+    [
+     240,
+     302,
+     384
+    ],
+    [
+     1219,
+     1726,
+     4124
+    ]
+   ]
+  },
+  {
+   "Model": "HistGradientBoosting (pembanding, latih penuh)",
+   "Jenis": "Pembanding",
+   "N_latih": 202944,
+   "Accuracy": 0.6189490696941028,
+   "Balanced_Acc": 0.516355975974984,
+   "Macro_F1": 0.4171352205786853,
+   "Weighted_F1": 0.7001422110819097,
+   "Waktu_latih_dtk": 3.8177599906921387,
+   "Waktu_prediksi_dtk": 0.2413008213043213,
+   "Precision_Tidak_diabetes": 0.9554246966452534,
+   "Recall_Tidak_diabetes": 0.6263540862403781,
+   "F1_Tidak_diabetes": 0.7566597419482484,
+   "Precision_Prediabetes": 0.028001572018078208,
+   "Recall_Prediabetes": 0.3077753779697624,
+   "F1_Prediabetes": 0.0513328530259366,
+   "Precision_Diabetes": 0.3467060137182964,
+   "Recall_Diabetes": 0.6149384637148112,
+   "F1_Diabetes": 0.44341306676187076,
+   "AUC_Tidak_diabetes": 0.8161946795348435,
+   "PRAUC_Tidak_diabetes": 0.9577498624280439,
+   "AUC_Prediabetes": 0.6624165890860432,
+   "PRAUC_Prediabetes": 0.0315324517102713,
+   "AUC_Diabetes": 0.8188070041901987,
+   "PRAUC_Diabetes": 0.40526505355169257,
+   "ROC_AUC": 0.7658060909370284,
+   "PR_AUC": 0.46484912256333594,
+   "Confusion_matrix": [
+    [
+     26771,
+     8194,
+     7776
+    ],
+    [
+     226,
+     285,
+     415
+    ],
+    [
+     1023,
+     1699,
+     4347
     ]
    ]
   },
   {
    "Model": "SVC tuned (latih 10,000)",
+   "Jenis": "SVM",
    "N_latih": 10000,
-   "Accuracy": 0.7124921121918315,
-   "Balanced_Acc": 0.4699636224637434,
-   "Macro_F1": 0.43409203266452606,
-   "Weighted_F1": 0.7547427958613351,
-   "Waktu_latih_dtk": 204.32692432403564,
-   "Waktu_prediksi_dtk": 40.35598826408386,
-   "Precision_Tidak_diabetes": 0.9089558245364208,
-   "Recall_Tidak_diabetes": 0.7724402820162054,
-   "F1_Tidak_diabetes": 0.8351560833392591,
-   "Precision_Prediabetes": 0.03292344307814359,
-   "Recall_Prediabetes": 0.17926565874730022,
-   "F1_Prediabetes": 0.05563002680965148,
-   "Precision_Diabetes": 0.37343241987923825,
-   "Recall_Diabetes": 0.45818492662772475,
-   "F1_Diabetes": 0.41148998784466767,
+   "Accuracy": 0.7473194575843582,
+   "Balanced_Acc": 0.4649465359517955,
+   "Macro_F1": 0.4338555999489491,
+   "Weighted_F1": 0.7787893673363481,
+   "Waktu_latih_dtk": 140.23722577095032,
+   "Waktu_prediksi_dtk": 14.876878023147583,
+   "Precision_Tidak_diabetes": 0.9114056687797978,
+   "Recall_Tidak_diabetes": 0.8140193257059966,
+   "F1_Tidak_diabetes": 0.8599641599209047,
+   "Precision_Prediabetes": 0.03646218280364622,
+   "Recall_Prediabetes": 0.15982721382289417,
+   "F1_Prediabetes": 0.05937813440320963,
+   "Precision_Diabetes": 0.3499941197224509,
+   "Recall_Diabetes": 0.42099306832649597,
+   "F1_Diabetes": 0.3822245055227331,
+   "AUC_Tidak_diabetes": 0.7914858975975823,
+   "PRAUC_Tidak_diabetes": 0.9463859162082779,
+   "AUC_Prediabetes": 0.5327794756142455,
+   "PRAUC_Prediabetes": 0.025182395412940622,
+   "AUC_Diabetes": 0.7704563443268609,
+   "PRAUC_Diabetes": 0.3313161141816858,
+   "ROC_AUC": 0.6982405725128963,
+   "PR_AUC": 0.43429480860096814,
    "Confusion_matrix": [
     [
-     29362,
-     3553,
-     5097
+     34792,
+     2703,
+     5246
     ],
     [
-     461,
-     166,
-     299
+     497,
+     148,
+     281
     ],
     [
-     2480,
-     1323,
-     3216
+     2885,
+     1208,
+     2976
     ]
    ],
-   "CV_f1_macro": 0.4312898109070618,
+   "CV_f1_macro": 0.4360664831430175,
    "Param_terbaik": {
     "svm__C": "0.1",
     "svm__class_weight": "balanced",
     "svm__degree": "3",
     "svm__gamma": "scale",
     "svm__kernel": "poly"
-   }
-  },
-  {
-   "Model": "SVC RBF + SMOTE tuned (latih 10,000)",
-   "N_latih": 10000,
-   "Accuracy": 0.7586439497791414,
-   "Balanced_Acc": 0.46100673298540534,
-   "Macro_F1": 0.44708240156793844,
-   "Weighted_F1": 0.7816643227543109,
-   "Waktu_latih_dtk": 229.21736073493958,
-   "Waktu_prediksi_dtk": 206.23390340805054,
-   "Precision_Tidak_diabetes": 0.894775239912453,
-   "Recall_Tidak_diabetes": 0.838892981163843,
-   "F1_Tidak_diabetes": 0.8659334691106585,
-   "Precision_Prediabetes": 0.033569367951744034,
-   "Recall_Prediabetes": 0.13822894168466524,
-   "F1_Prediabetes": 0.05401983540831399,
-   "Precision_Diabetes": 0.43790347371656935,
-   "Recall_Diabetes": 0.4058982761077077,
-   "F1_Diabetes": 0.42129390018484286,
-   "Confusion_matrix": [
-    [
-     31888,
-     2738,
-     3386
-    ],
-    [
-     527,
-     128,
-     271
-    ],
-    [
-     3223,
-     947,
-     2849
-    ]
-   ],
-   "CV_f1_macro": 0.44876912008131686,
-   "Param_terbaik": {
-    "smote__sampling_strategy": "rasio=0.5",
-    "svm__C": "1",
-    "svm__gamma": "0.01"
    }
   }
  ],
@@ -473,7 +612,33 @@
     "jumlah": 35346,
     "persen": 13.93
    }
-  ]
+  ],
+  "rata_fitur": {
+   "Tidak diabetes": {
+    "BMI": 27.743,
+    "HighBP": 0.371,
+    "HighChol": 0.379,
+    "GenHlth": 2.372,
+    "Age": 7.787,
+    "Income": 6.209
+   },
+   "Prediabetes": {
+    "BMI": 30.724,
+    "HighBP": 0.629,
+    "HighChol": 0.621,
+    "GenHlth": 2.976,
+    "Age": 9.083,
+    "Income": 5.351
+   },
+   "Diabetes": {
+    "BMI": 31.944,
+    "HighBP": 0.753,
+    "HighChol": 0.67,
+    "GenHlth": 3.291,
+    "Age": 9.379,
+    "Income": 5.21
+   }
+  }
  },
  "class_names": [
   "Tidak diabetes",
@@ -485,9 +650,10 @@
   "task": "multiclass",
   "test_size": 0.2,
   "random_state": 42,
-  "drop_duplicates": true,
+  "drop_duplicates": false,
   "run_linear": true,
   "run_rbf": true,
+  "run_reference": true,
   "n_train_svc": 20000,
   "run_smote": true,
   "smote_ratios": [
@@ -501,13 +667,13 @@
   ],
   "smote_k": 5,
   "run_tuning": true,
-  "run_tuning_smote": true,
+  "run_tuning_smote": false,
   "n_tune": 10000,
   "cv_folds": 3,
   "n_jobs": -1,
   "select_by": "Macro_F1"
  },
  "sklearn_version": "1.9.1",
- "total_seconds": 1705.8,
+ "total_seconds": 1387.6,
  "model_path": "C:\\Users\\user\\Downloads\\flask_app\\flask_app\\model\\svm_diabetes_app.joblib"
 }

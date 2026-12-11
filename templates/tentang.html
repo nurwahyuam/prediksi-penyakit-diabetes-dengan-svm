@@ -26,12 +26,12 @@
   <ol class="timeline">
     <li><b>Dataset</b> BRFSS 2015</li>
     <li><b>Eksplorasi data</b> tipe data, missing value, duplikat, distribusi kelas, korelasi</li>
-    <li><b>Pembersihan dan definisi target</b> tiga kelas atau biner</li>
+    <li><b>Pembersihan dan definisi target</b> biner (utama) atau tiga kelas (pembanding)</li>
     <li><b>Pembagian data</b> 80:20 berstrata, data uji dikunci</li>
     <li><b>Pipeline</b> StandardScaler lalu SVM; SMOTE opsional hanya pada data latih</li>
     <li><b>Baseline</b> prediktor mayoritas, LinearSVC, SVC RBF</li>
     <li><b>Penyetelan hyperparameter</b> GridSearchCV dengan validasi silang berstrata</li>
-    <li><b>Evaluasi</b> accuracy, balanced accuracy, precision, recall, F1, confusion matrix</li>
+    <li><b>Evaluasi</b> accuracy, balanced accuracy, precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix; model pembanding non-SVM</li>
     <li><b>Analisis</b> perbandingan model dan kesimpulan</li>
   </ol>
 
@@ -44,7 +44,8 @@
   <h2 id="keterbatasan">Keterbatasan</h2>
   <ul class="ul">
     <li><strong>Bukan alat diagnosis.</strong> Hasil adalah perkiraan statistik dan perlu dikonfirmasi oleh tenaga kesehatan.</li>
-    <li><strong>Prediabetes sulit dideteksi.</strong> Pada eksperimen baseline, <em>recall</em> prediabetes paling tinggi hanya 0,207 dengan presisi yang sangat rendah.</li>
+    <li><strong>Prediabetes sulit dipisahkan.</strong> Pada uji awal, Logistic Regression, gradient boosting, dan LinearSVC sama-sama memberi AUC prediabetes sekitar 0,70, jadi batasnya ada pada fitur yang tersedia, bukan pada algoritma. SMOTE dan pembobotan kelas hanya menggeser ambang keputusan: <em>recall</em> naik tetapi presisi turun.</li>
+    <li><strong>Target utama biner.</strong> Karena itu eksperimen utama memakai diabetes melawan sisanya; tiga kelas dipertahankan sebagai pembanding.</li>
     <li><strong>Data survei swalaporan dari Amerika Serikat.</strong> Jawaban dapat bias dan populasinya berbeda dengan populasi lain.</li>
     <li><strong>Fitur terbatas.</strong> Model tidak memakai hasil laboratorium, riwayat keluarga, atau gejala klinis.</li>
     <li><strong>Pelatihan SVM berkernel memakai subsampel</strong> karena keterbatasan komputasi, dan pembagian data dilakukan satu kali.</li>

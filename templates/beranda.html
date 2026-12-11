@@ -6,7 +6,7 @@
     <div class="hero-text">
       <p class="eyebrow">Demo penelitian · Machine Learning</p>
       <h1>Kenali kemungkinan status diabetes dari <span class="grad">indikator kesehatan</span> Anda</h1>
-      <p class="lead">Aplikasi ini memakai algoritma <strong>Support Vector Machine</strong> yang dilatih pada data survei kesehatan BRFSS 2015 untuk memperkirakan apakah seseorang tergolong tidak diabetes, prediabetes, atau diabetes.</p>
+      <p class="lead">Aplikasi ini memakai algoritma <strong>Support Vector Machine</strong> yang dilatih pada data survei kesehatan BRFSS 2015 untuk memperkirakan status diabetes seseorang dari indikator kesehatan yang mudah dikumpulkan.</p>
       <div class="actions">
         <a class="btn btn-lg" href="{{ url_for('periksa') }}">Mulai periksa</a>
         <a class="btn btn-ghost btn-lg" href="{{ url_for('tentang') }}">Pelajari penelitiannya</a>
@@ -25,7 +25,7 @@
   <div class="wrap strip-in">
     <div><b>{{ stats.baris }}</b><span>responden survei BRFSS 2015</span></div>
     <div><b>{{ stats.fitur }}</b><span>indikator kesehatan</span></div>
-    <div><b>3</b><span>kelas: tidak diabetes, prediabetes, diabetes</span></div>
+    <div><b>3</b><span>kelas pada data: tidak diabetes, prediabetes, diabetes</span></div>
     <div><b>SVM</b><span>model klasifikasi</span></div>
   </div>
 </section>
@@ -63,8 +63,8 @@
     <h2 class="sec-h">Penting diketahui</h2>
     <div class="cards3">
       <article class="note"><h3>Bukan diagnosis</h3><p>Hasil adalah perkiraan statistik dari sebuah model penelitian. Diagnosis diabetes memerlukan pemeriksaan laboratorium oleh tenaga kesehatan.</p></article>
-      <article class="note"><h3>Prediabetes sulit dikenali</h3><p>Kelas prediabetes hanya {{ stats.kelas[1].persen|string|replace('.', ',') }}% dari data pelatihan.
-        {% if info and info.recall_pre %}Pada model yang aktif, <em>recall</em> prediabetes pada data uji adalah <strong>{{ info.recall_pre }}</strong>, artinya sebagian besar kasus prediabetes terlewat.{% else %}Pada eksperimen penelitian ini, model sering melewatkan kasus prediabetes.{% endif %}</p></article>
+      <article class="note"><h3>Prediabetes sulit dikenali</h3><p>Kelas prediabetes hanya {{ stats.kelas[1].persen|string|replace('.', ',') }}% dari data pelatihan dan profilnya mirip kelas lain, sehingga sulit dipisahkan dari 21 indikator ini.
+        {% if info and info.tiga_kelas and info.recall_pre %}Pada model tiga kelas yang aktif, <em>recall</em> prediabetes pada data uji adalah <strong>{{ info.recall_pre }}</strong>, artinya sebagian besar kasus prediabetes terlewat.{% elif info %}Karena itu model yang aktif tidak memprediksi prediabetes sebagai kelas tersendiri.{% else %}Pada eksperimen penelitian ini, model sering melewatkan kasus prediabetes.{% endif %}</p></article>
       <article class="note"><h3>Data survei Amerika Serikat</h3><p>Model dilatih pada jawaban survei swalaporan di Amerika Serikat, sehingga belum tentu berlaku untuk populasi lain.</p></article>
     </div>
   </div>
