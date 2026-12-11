@@ -13,15 +13,17 @@ import joblib
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_matrix, f1_score,
-                             precision_recall_fscore_support)
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (accuracy_score, average_precision_score, balanced_accuracy_score, confusion_matrix,
+                             f1_score, precision_recall_fscore_support, roc_auc_score)
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline as SkPipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC, LinearSVC
 
 from .config import MODEL_DIR, MODEL_PATH, RESULT_DIR, TrainConfig
-from .data import dataset_summary, find_dataset, load_dataset, prepare_xy
+from .data import class_means, dataset_summary, find_dataset, load_dataset, prepare_xy
 
 
 class TrainingCancelled(Exception):
@@ -66,12 +68,47 @@ def _col(name):
     return name.replace(" ", "_")
 
 
-def evaluate_model(name, model, X_te, y_te, labels, class_names, n_train, fit_sec):
+def _scores(model, X):
+    """Skor kontinu untuk AUC: decision_function (SVM, regresi logistik) atau predict_proba (boosting). None bila tidak ada."""
+    if hasattr(model, "decision_function"):
+        return np.asarray(model.decision_function(X))
+    if hasattr(model, "predict_proba"):
+        return np.asarray(model.predict_proba(X))
+    return None
+
+
+def _auc_metrics(S, y_te, labels, class_names):
+    """ROC-AUC dan PR-AUC satu-lawan-sisanya per kelas. Tidak bergantung ambang keputusan."""
+    out = {}
+    if S is None:
+        return out
+    if S.ndim == 1:                                   # biner: skor untuk kelas positif (label kedua)
+        cols = {labels[1]: S, labels[0]: -S}
+    else:
+        if S.shape[1] == 2:                           # predict_proba biner
+            cols = {labels[0]: S[:, 0], labels[1]: S[:, 1]}
+        else:
+            cols = {l: S[:, i] for i, l in enumerate(labels)}
+    aucs, aps = [], []
+    for i, l in enumerate(labels):
+        yb = (np.asarray(y_te) == l).astype(int)
+        auc, ap = float(roc_auc_score(yb, cols[l])), float(average_precision_score(yb, cols[l]))
+        out[f"AUC_{_col(class_names[i])}"] = auc
+        out[f"PRAUC_{_col(class_names[i])}"] = ap
+        aucs.append(auc)
+        aps.append(ap)
+    # ringkasan: biner = kelas positif; multikelas = rata-rata makro
+    out["ROC_AUC"] = aucs[-1] if len(labels) == 2 else float(np.mean(aucs))
+    out["PR_AUC"] = aps[-1] if len(labels) == 2 else float(np.mean(aps))
+    return out
+
+
+def evaluate_model(name, model, X_te, y_te, labels, class_names, n_train, fit_sec, jenis="SVM"):
     t0 = time.time()
     pred = model.predict(X_te)
     pred_sec = time.time() - t0
     p, r, f, _ = precision_recall_fscore_support(y_te, pred, labels=labels, zero_division=0)
-    row = {"Model": name, "N_latih": int(n_train),
+    row = {"Model": name, "Jenis": jenis, "N_latih": int(n_train),
            "Accuracy": float(accuracy_score(y_te, pred)),
            "Balanced_Acc": float(balanced_accuracy_score(y_te, pred)),
            "Macro_F1": float(f1_score(y_te, pred, average="macro")),
@@ -81,6 +118,7 @@ def evaluate_model(name, model, X_te, y_te, labels, class_names, n_train, fit_se
         row[f"Precision_{_col(cn)}"] = float(p[i])
         row[f"Recall_{_col(cn)}"] = float(r[i])
         row[f"F1_{_col(cn)}"] = float(f[i])
+    row.update(_auc_metrics(_scores(model, X_te), y_te, labels, class_names))
     row["Confusion_matrix"] = confusion_matrix(y_te, pred, labels=labels).tolist()
     return row
 
@@ -112,6 +150,7 @@ def run_training(cfg: TrainConfig, log=print, progress=None, should_stop=lambda:
     log(f"Memuat dataset: {path}")
     df = load_dataset(path)
     summary = dataset_summary(df)
+    summary["rata_fitur"] = class_means(df)
     log(f"Dimensi {df.shape}, missing {summary['missing']}, duplikat {summary['duplikat']}")
     if cfg.drop_duplicates:
         df = df.drop_duplicates().reset_index(drop=True)
@@ -128,19 +167,22 @@ def run_training(cfg: TrainConfig, log=print, progress=None, should_stop=lambda:
     def make_smote(r):
         return SMOTE(sampling_strategy=RatioStrategy(r), k_neighbors=cfg.smote_k, random_state=cfg.random_state)
 
-    def fit_eval(name, pipe, Xf, yf):
+    def fit_eval(name, pipe, Xf, yf, jenis="SVM"):
         t0 = time.time()
         pipe.fit(Xf, yf)
         ft = time.time() - t0
-        row = evaluate_model(name, pipe, X_te, y_te, labels, class_names, len(yf), ft)
+        row = evaluate_model(name, pipe, X_te, y_te, labels, class_names, len(yf), ft, jenis=jenis)
         results.append(row)
-        models[name] = pipe
+        if jenis == "SVM":                       # hanya model SVM yang boleh dipilih untuk aplikasi
+            models[name] = pipe
         rec = ", ".join(f"{cn}={row['Recall_' + _col(cn)]:.3f}" for cn in class_names)
-        log(f"  {name}: acc={row['Accuracy']:.4f} bal={row['Balanced_Acc']:.4f} macroF1={row['Macro_F1']:.4f} | recall {rec} | latih {ft:.1f}s")
+        auc = f" | ROC-AUC={row['ROC_AUC']:.3f}" if "ROC_AUC" in row else ""
+        log(f"  {name}: acc={row['Accuracy']:.4f} bal={row['Balanced_Acc']:.4f} macroF1={row['Macro_F1']:.4f} | recall {rec}{auc} | latih {ft:.1f}s")
 
     stages = []
     stages.append(("Baseline mayoritas", lambda: results.append(
-        evaluate_model("Baseline mayoritas", MajorityBaseline(y_tr.mode()[0]), X_te, y_te, labels, class_names, len(y_tr), 0.0))))
+        evaluate_model("Baseline mayoritas", MajorityBaseline(y_tr.mode()[0]), X_te, y_te, labels, class_names, len(y_tr), 0.0,
+                       jenis="Baseline"))))
 
     if cfg.run_linear:
         for cw in (None, "balanced"):
@@ -175,6 +217,18 @@ def run_training(cfg: TrainConfig, log=print, progress=None, should_stop=lambda:
                                           ("svm", SVC(kernel="rbf", C=1.0, gamma="scale", random_state=cfg.random_state))]),
                              X_sub, y_sub)
                 stages.append((f"SVC RBF + SMOTE {r}", f))
+
+    if cfg.run_reference:
+        # Pembanding non-SVM untuk menguji batas informasi fitur: bila model yang jauh lebih fleksibel juga mentok di AUC yang
+        # sama, keterbatasannya ada pada fitur, bukan pada SVM, SMOTE, atau penyetelan.
+        stages.append(("Pembanding: Logistic Regression", lambda: fit_eval(
+            "Logistic Regression (pembanding, latih penuh)",
+            SkPipeline([("scaler", StandardScaler()),
+                        ("m", LogisticRegression(max_iter=2000, class_weight="balanced"))]), X_tr, y_tr, jenis="Pembanding")))
+        stages.append(("Pembanding: HistGradientBoosting", lambda: fit_eval(
+            "HistGradientBoosting (pembanding, latih penuh)",
+            HistGradientBoostingClassifier(max_iter=200, learning_rate=0.1, class_weight="balanced",
+                                           random_state=cfg.random_state), X_tr, y_tr, jenis="Pembanding")))
 
     X_tune, y_tune = _stratified_subsample(X_tr, y_tr, cfg.n_tune, cfg.random_state)
     cv = StratifiedKFold(n_splits=cfg.cv_folds, shuffle=True, random_state=cfg.random_state)
@@ -223,7 +277,7 @@ def run_training(cfg: TrainConfig, log=print, progress=None, should_stop=lambda:
         progress(total, total, "Selesai")
 
     # ---- pemilihan dan penyimpanan ----
-    cand = [r for r in results if r["Model"] in models]
+    cand = [r for r in results if r["Model"] in models and r.get("Jenis") == "SVM"]
     metric = cfg.select_by if all(cfg.select_by in r for r in cand) else "Macro_F1"
     if not cand:
         raise RuntimeError("Tidak ada model yang dilatih. Periksa konfigurasi.")

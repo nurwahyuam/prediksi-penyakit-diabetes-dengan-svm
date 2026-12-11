@@ -53,16 +53,19 @@
   function renderResults(res) {
     var rows = res.results.filter(function (r) { return r.Model !== 'Baseline mayoritas' || true; });
     var recKeys = Object.keys(rows[0]).filter(function (k) { return k.indexOf('Recall_') === 0; });
+    var aucKeys = Object.keys(rows[0]).filter(function (k) { return k.indexOf('AUC_') === 0; });
     var t = $('res-table'); t.innerHTML = '';
     var head = t.createTHead().insertRow();
     ['Model', 'N latih', 'Accuracy', 'Balanced acc.', 'Macro-F1'].concat(recKeys.map(function (k) {
-      return 'Recall ' + k.slice(7).replace(/_/g, ' ').toLowerCase(); })).forEach(function (h) {
+      return 'Recall ' + k.slice(7).replace(/_/g, ' ').toLowerCase(); })).concat(aucKeys.map(function (k) {
+      return 'AUC ' + k.slice(4).replace(/_/g, ' ').toLowerCase(); })).forEach(function (h) {
       var th = document.createElement('th'); th.textContent = h; head.appendChild(th); });
     var tb = t.createTBody();
     rows.forEach(function (r) {
       var tr = tb.insertRow(); if (r.Model === res.chosen) tr.className = 'chosen';
       var cells = [r.Model, r.N_latih.toLocaleString('id-ID'), num(r.Accuracy), num(r.Balanced_Acc), num(r.Macro_F1)]
-        .concat(recKeys.map(function (k) { return num(r[k]); }));
+        .concat(recKeys.map(function (k) { return num(r[k]); }))
+        .concat(aucKeys.map(function (k) { return r[k] === undefined ? '-' : num(r[k]); }));
       cells.forEach(function (c, i) { var td = tr.insertCell(); td.textContent = c; if (i > 0) td.className = 'n'; });
     });
     setText($('res-chosen'), 'Model terpilih untuk aplikasi: ' + res.chosen + ' (kriteria ' + res.select_by.replace(/_/g, ' ') +

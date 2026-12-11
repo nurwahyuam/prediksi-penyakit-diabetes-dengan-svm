@@ -9,6 +9,9 @@ from .features import FEATURE_NAMES
 TARGET = "Diabetes_012"
 CLASS_NAMES_3 = ["Tidak diabetes", "Prediabetes", "Diabetes"]
 CLASS_NAMES_2 = ["Bukan diabetes", "Diabetes"]
+CLASS_NAMES_RISK = ["Sehat", "Berisiko"]   # berisiko = prediabetes atau diabetes
+TASKS = ("multiclass", "binary", "binary_risiko")
+MEAN_FEATURES = ["BMI", "HighBP", "HighChol", "GenHlth", "Age", "Income"]
 _cache = {}
 
 
@@ -69,10 +72,25 @@ def dataset_info():
     return _cache[key]
 
 
+def class_means(df):
+    """Rata-rata beberapa fitur per kelas asli (untuk menunjukkan prediabetes lebih dekat ke diabetes atau ke sehat)."""
+    g = df.groupby(TARGET)[MEAN_FEATURES].mean()
+    return {CLASS_NAMES_3[int(k)]: {c: round(float(v), 3) for c, v in row.items()} for k, row in g.iterrows()}
+
+
 def prepare_xy(df, task):
-    """Kembalikan X, y, nama kelas, dan label. Mode biner: kelas 2 (diabetes) melawan kelas 0 dan 1."""
+    """Kembalikan X, y, nama kelas, dan label.
+
+    - multiclass    : tiga kelas asli (0, 1, 2)
+    - binary        : diabetes (kelas 2) melawan sisanya (kelas 0 dan 1)  <- target utama yang disarankan
+    - binary_risiko : prediabetes+diabetes (kelas 1 dan 2) melawan sehat (kelas 0); butuh justifikasi klinis
+    """
+    if task not in TASKS:
+        raise ValueError(f"task harus salah satu dari: {', '.join(TASKS)}")
     X = df.drop(columns=TARGET)[FEATURE_NAMES]
     y_raw = df[TARGET].astype(int)
     if task == "binary":
         return X, (y_raw == 2).astype(int), CLASS_NAMES_2, [0, 1]
+    if task == "binary_risiko":
+        return X, (y_raw >= 1).astype(int), CLASS_NAMES_RISK, [0, 1]
     return X, y_raw, CLASS_NAMES_3, [0, 1, 2]

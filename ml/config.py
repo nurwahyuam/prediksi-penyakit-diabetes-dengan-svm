@@ -8,19 +8,20 @@ MODEL_DIR = ROOT / "model"
 RESULT_DIR = ROOT / "hasil"
 MODEL_PATH = MODEL_DIR / "svm_diabetes_app.joblib"
 
-SELECT_OPTIONS = ["Macro_F1", "Balanced_Acc", "Recall_Prediabetes", "Recall_Diabetes"]
+SELECT_OPTIONS = ["Macro_F1", "Balanced_Acc", "Recall_Prediabetes", "Recall_Diabetes", "ROC_AUC"]
 
 
 @dataclass
 class TrainConfig:
     data_path: str = ""                 # kosong = cari otomatis di folder data/
-    task: str = "multiclass"            # "multiclass" (3 kelas) atau "binary" (diabetes vs bukan)
+    task: str = "binary"                # "binary" (diabetes vs sisanya, utama), "multiclass" (3 kelas, pembanding), "binary_risiko"
     test_size: float = 0.20
     random_state: int = 42
     drop_duplicates: bool = False
     # baseline
     run_linear: bool = True
     run_rbf: bool = True
+    run_reference: bool = True          # model pembanding (Logistic Regression, gradient boosting) untuk menguji batas informasi fitur
     n_train_svc: int = 20000            # subsampel latih untuk SVC berkernel (kompleksitas ~O(n^2))
     # SMOTE (hanya data latih, di dalam pipeline)
     run_smote: bool = True
@@ -61,7 +62,7 @@ PRESETS = {
 }
 
 _INT_RANGE = {"n_train_svc": (1000, 60000), "n_tune": (1000, 40000), "cv_folds": (2, 5), "smote_k": (1, 15)}
-_BOOLS = {"drop_duplicates", "run_linear", "run_rbf", "run_smote", "run_tuning", "run_tuning_smote"}
+_BOOLS = {"drop_duplicates", "run_linear", "run_rbf", "run_reference", "run_smote", "run_tuning", "run_tuning_smote"}
 
 
 def make_config(preset="standar", overrides=None, allow_path=False):
@@ -78,8 +79,8 @@ def make_config(preset="standar", overrides=None, allow_path=False):
                 continue            # dari web/API, path tidak diterima (hindari akses berkas sembarang)
             v = str(v)
         elif k == "task":
-            if v not in ("multiclass", "binary"):
-                raise ValueError("task harus 'multiclass' atau 'binary'.")
+            if v not in ("multiclass", "binary", "binary_risiko"):
+                raise ValueError("task harus 'multiclass', 'binary', atau 'binary_risiko'.")
         elif k == "select_by":
             if v not in SELECT_OPTIONS:
                 raise ValueError("select_by harus salah satu dari: " + ", ".join(SELECT_OPTIONS))

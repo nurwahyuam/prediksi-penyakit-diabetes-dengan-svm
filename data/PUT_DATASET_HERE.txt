@@ -1,0 +1,2 @@
+Letakkan dataset di folder ini (atau unggah lewat halaman Latih model):
+  diabetes_012_health_indicators_BRFSS2015.csv  (boleh juga berkas .zip yang berisi csv tersebut)

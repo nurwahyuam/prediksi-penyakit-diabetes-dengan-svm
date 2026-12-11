@@ -28,15 +28,27 @@ Atau latih lewat terminal:
 ```bash
 python train_cli.py --preset cepat
 python train_cli.py --preset standar --data "C:\path\diabetes_012_health_indicators_BRFSS2015.csv"
-python train_cli.py --preset standar --task binary --select-by Balanced_Acc --no-smote
+python train_cli.py --preset standar --task multiclass --select-by Balanced_Acc --no-smote
 ```
 Preset: **cepat** (puluhan detik), **standar** (setara notebook: baseline, SMOTE, SVC RBF 20.000 baris, GridSearchCV 10.000 baris),
 **lengkap** (ditambah tuning dengan SMOTE). Lama pelatihan bergantung komputer.
 
+## Target klasifikasi
+| `task` | Arti | Peran |
+|---|---|---|
+| `binary` (bawaan) | diabetes vs sisanya (tidak diabetes + prediabetes) | **target utama** |
+| `multiclass` | tiga kelas asli | pembanding |
+| `binary_risiko` | prediabetes+diabetes vs sehat | hanya jika ada justifikasi klinis berbasis rujukan |
+
+Alasan target utama biner: pada uji awal, Logistic Regression, gradient boosting, dan LinearSVC sama-sama memberi AUC prediabetes sekitar 0,70,
+sehingga prediabetes tidak terpisahkan oleh 21 fitur ini. SMOTE dan `class_weight` hanya menggeser ambang keputusan (recall naik, presisi turun).
+Pelatihan menjalankan model pembanding agar temuan ini bisa Anda periksa di komputer sendiri (`hasil/hasil_perbandingan_model.csv`, kolom `AUC_*`, `PRAUC_*`).
+
 ## Isi pelatihan (ml/train.py)
 Muat dan validasi data → ringkasan → split 80:20 berstrata → baseline (mayoritas, LinearSVC, SVC RBF; dengan/tanpa `class_weight`)
 → SMOTE di dalam pipeline (hanya data latih; `imbalanced-learn` diperlukan) → GridSearchCV berbasis `f1_macro` (kernel linear/RBF/poly, C, gamma, degree)
-→ evaluasi pada data uji → pilih model (`select_by`) → simpan. SMOTE dibuang dari model simpanan; yang tersimpan hanya StandardScaler + SVM.
+→ model pembanding non-SVM (Logistic Regression, HistGradientBoosting; tidak ikut dipilih untuk aplikasi)
+→ evaluasi pada data uji (accuracy, balanced accuracy, precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix) → pilih model (`select_by`) → simpan. SMOTE dibuang dari model simpanan; yang tersimpan hanya StandardScaler + SVM.
 
 ## REST API
 | Metode | Path | Fungsi |
