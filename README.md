@@ -13,7 +13,7 @@ data/             letakkan dataset di sini
 model/            svm_diabetes_app.joblib (dibuat otomatis oleh pelatihan)
 hasil/            CSV perbandingan model, hasil GridSearchCV, ringkasan.json
 ```
-
+uji Test
 ## Menjalankan
 ```bash
 python -m venv .venv
