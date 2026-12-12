@@ -1,50 +1,79 @@
-{% extends "base.html" %}
-{% block title %}Periksa{% endblock %}
-{% block content %}
+{% extends "base.html" %} {% block title %}Periksa{% endblock %} {% block
+content %}
 <section class="page-head">
   <div class="wrap narrow">
     <p class="eyebrow">Periksa</p>
     <h1>Isi indikator kesehatan</h1>
-    <p class="lead">Jawab sesuai kondisi Anda. Data tidak disimpan oleh aplikasi ini.</p>
+    <p class="lead">
+      Jawab sesuai kondisi Anda. Data tidak disimpan oleh aplikasi ini.
+    </p>
   </div>
 </section>
 
 <div class="wrap narrow">
-  <div class="notice" role="note"><strong>Hanya untuk penelitian dan edukasi.</strong> Hasil bukan diagnosis medis.</div>
+  <div class="notice" role="note">
+    <strong>Hanya untuk penelitian dan edukasi.</strong> Hasil bukan diagnosis
+    medis.
+  </div>
 
   {% if load_error %}
-  <div class="alert" role="alert"><strong>Model belum dapat dimuat.</strong><br>{{ load_error }}</div>
-  {% endif %}
-  {% if errors.get('_model') and not load_error %}
+  <div class="alert" role="alert">
+    <strong>Model belum dapat dimuat.</strong><br />{{ load_error }}
+  </div>
+  {% endif %} {% if errors.get('_model') and not load_error %}
   <div class="alert" role="alert">{{ errors['_model'] }}</div>
-  {% endif %}
-  {% set field_errors = errors.keys()|reject('equalto', '_model')|list %}
-  {% if field_errors %}
-  <div class="alert" role="alert"><strong>Ada isian yang perlu diperbaiki.</strong> Periksa kolom yang bertanda merah di bawah.</div>
-  {% endif %}
-
-  {% if result %}
-  <section id="hasil" class="result t-{{ result.tone }}" aria-live="polite" tabindex="-1">
+  {% endif %} {% set field_errors = errors.keys()|reject('equalto',
+  '_model')|list %} {% if field_errors %}
+  <div class="alert" role="alert">
+    <strong>Ada isian yang perlu diperbaiki.</strong> Periksa kolom yang
+    bertanda merah di bawah.
+  </div>
+  {% endif %} {% if result %}
+  <section
+    id="hasil"
+    class="result t-{{ result.tone }}"
+    aria-live="polite"
+    tabindex="-1"
+  >
     <p class="result-k">Hasil prediksi model</p>
     <p class="result-l">{{ result.label }}</p>
     <p class="result-n">{{ result.catatan }}</p>
     {% if result.skor %}
     <div class="scores">
-      <p class="scores-h">Skor keputusan model <span class="muted">(bukan probabilitas; semakin tinggi, semakin condong ke kelas itu)</span></p>
+      <p class="scores-h">
+        Skor keputusan model
+        <span class="muted"
+          >(bukan probabilitas; semakin tinggi, semakin condong ke kelas
+          itu)</span
+        >
+      </p>
       {% for s in result.skor %}
-      <div class="bar"><span class="bn">{{ s.nama }}</span>{% if s.persen is not none %}<span class="bt"><span class="bf" style="width: {{ s.persen }}%"></span></span>{% endif %}<span class="bv">{{ s.nilai }}</span></div>
+      <div class="bar">
+        <span class="bn">{{ s.nama }}</span>{% if s.persen is not none %}<span
+          class="bt"
+          ><span class="bf" style="width: {{ s.persen }}%"></span></span
+        >{% endif %}<span class="bv">{{ s.nilai }}</span>
+      </div>
       {% endfor %}
     </div>
     {% endif %}
-    <p class="result-f"><a href="{{ url_for('tentang') }}#keterbatasan">Baca keterbatasan model</a></p>
+    <p class="result-f">
+      <a href="{{ url_for('tentang') }}#keterbatasan"
+        >Baca keterbatasan model</a
+      >
+    </p>
   </section>
   {% endif %}
 
   <form method="post" action="{{ url_for('periksa') }}" id="form" novalidate>
     <div class="presets">
       <span>Isi cepat:</span>
-      <button type="button" class="chip" data-preset="default">Nilai awal</button>
-      <button type="button" class="chip" data-preset="risk">Contoh profil berisiko lebih tinggi</button>
+      <button type="button" class="chip" data-preset="default">
+        Nilai awal
+      </button>
+      <button type="button" class="chip" data-preset="risk">
+        Contoh profil berisiko lebih tinggi
+      </button>
     </div>
 
     {% for g in groups %}
@@ -57,14 +86,36 @@
           {% if f.type == 'select' %}
           <select id="{{ f.name }}" name="{{ f.name }}">
             {% for code, text in f.options %}
-            <option value="{{ code }}" {% if values.get(f.name)|string in [code|string, (code|float)|string] %}selected{% endif %}>{{ text }}</option>
+            <option
+              value="{{ code }}"
+              {%
+              if
+              values.get(f.name)|string
+              in
+              [code|string, (code|float)|string]
+              %}selected{%
+              endif
+              %}
+            >
+              {{ text }}
+            </option>
             {% endfor %}
           </select>
           {% else %}
-          <input id="{{ f.name }}" name="{{ f.name }}" type="number" inputmode="decimal" min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" value="{{ values.get(f.name, '') }}" required>
-          {% endif %}
-          {% if f.help %}<small>{{ f.help }}</small>{% endif %}
-          {% if errors.get(f.name) %}<span class="err">{{ errors[f.name] }}</span>{% endif %}
+          <input
+            id="{{ f.name }}"
+            name="{{ f.name }}"
+            type="number"
+            inputmode="decimal"
+            min="{{ f.min }}"
+            max="{{ f.max }}"
+            step="{{ f.step }}"
+            value="{{ values.get(f.name, '') }}"
+            required
+          />
+          {% endif %} {% if f.help %}<small>{{ f.help }}</small>{% endif %} {%
+          if errors.get(f.name) %}<span class="err">{{ errors[f.name] }}</span
+          >{% endif %}
         </div>
         {% endfor %}
       </div>
@@ -73,7 +124,9 @@
 
     <div class="submit-row">
       <button type="submit" class="btn btn-lg">Prediksi</button>
-      <p class="muted">Dengan menekan tombol ini Anda memahami bahwa hasilnya bukan diagnosis.</p>
+      <p class="muted">
+        Dengan menekan tombol ini Anda memahami bahwa hasilnya bukan diagnosis.
+      </p>
     </div>
   </form>
 
@@ -82,12 +135,22 @@
     <h2>Model yang digunakan</h2>
     <p><strong>{{ info.nama }}</strong></p>
     {% if info.metrik %}
-    <ul class="metrics">{% for k, v in info.metrik %}<li><span>{{ k }}</span><b>{{ v }}</b></li>{% endfor %}</ul>
-    <p class="muted small">Metrik dihitung pada data uji saat pelatihan, bukan pada data yang Anda isi.</p>
-    {% endif %}
-    {% for w in info.peringatan %}<p class="small warn">Peringatan pemuatan: {{ w }}</p>{% endfor %}
+    <ul class="metrics">
+      {% for k, v in info.metrik %}
+      <li><span>{{ k }}</span><b>{{ v }}</b></li>
+      {% endfor %}
+    </ul>
+    <p class="muted small">
+      Metrik dihitung pada data uji saat pelatihan, bukan pada data yang Anda
+      isi.
+    </p>
+    {% endif %} {% for w in info.peringatan %}
+    <p class="small warn">Peringatan pemuatan: {{ w }}</p>
+    {% endfor %}
   </aside>
   {% endif %}
 </div>
-<script type="application/json" id="presets">{{ presets|tojson }}</script>
+<script type="application/json" id="presets">
+  {{ presets|tojson }}
+</script>
 {% endblock %}
