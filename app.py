@@ -4,6 +4,7 @@ Menjalankan:  python app.py   lalu buka http://127.0.0.1:5000
 Latih lewat web (halaman /latih), REST API (/api/train), atau CLI (python train_cli.py).
 Aplikasi ini ALAT PENELITIAN/EDUKASI, bukan alat diagnosis medis.
 """
+import json
 import os
 import tempfile
 import warnings
@@ -14,7 +15,7 @@ import pandas as pd
 import sklearn
 from flask import Flask, jsonify, render_template, request
 
-from ml.config import DATA_DIR, MODEL_PATH, PRESETS, ROOT, SELECT_OPTIONS, make_config
+from ml.config import DATA_DIR, MODEL_PATH, PRESETS, RESULT_DIR, ROOT, SELECT_OPTIONS, make_config
 from ml.data import dataset_info, validate_columns
 from ml.features import DEFAULTS, FEATURES, GROUPS, RISK_PRESET
 from ml.jobs import TrainingJob
@@ -154,9 +155,48 @@ def predict_row(row):
             scores = [{"nama": n, "nilai": round(float(v), 3), "persen": round(100 * (float(v) - lo) / span)}
                       for n, v in zip(class_names, d)]
         elif len(d) == 1 and len(class_names) == 2:
-            scores = [{"nama": f"Skor (positif = '{class_names[1]}', negatif = '{class_names[0]}')",
-                       "nilai": round(float(d[0]), 3), "persen": None}]
+            v = float(d[0])
+            p1 = round(100.0 / (1.0 + float(np.exp(-np.clip(v, -20.0, 20.0)))))
+            scores = [{"nama": class_names[0], "nilai": round(-v, 3), "persen": 100 - p1},
+                      {"nama": class_names[1], "nilai": round(v, 3), "persen": p1}]
     return {"kelas": pred, "label": label, "skor": scores}
+
+
+def _load_summary():
+    path = RESULT_DIR / "ringkasan.json"
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf8"))
+    except Exception:
+        return None
+
+
+def _build_compare_chart(row):
+    summary_doc = _load_summary()
+    if not summary_doc:
+        return None
+    rata = (summary_doc.get("summary") or {}).get("rata_fitur") or {}
+    if not rata:
+        return None
+    meta = {
+        "BMI": {"label": "BMI", "max": 60.0},
+        "GenHlth": {"label": "Kesehatan Umum", "max": 5.0},
+        "Age": {"label": "Kelompok Usia", "max": 13.0},
+        "Income": {"label": "Pendapatan", "max": 8.0},
+        "HighBP": {"label": "Tekanan Darah Tinggi", "max": 1.0},
+        "HighChol": {"label": "Kolesterol Tinggi", "max": 1.0},
+    }
+    classes = list(rata.keys())
+    items = []
+    for key, info_m in meta.items():
+        if key not in row:
+            continue
+        series = [{"nama": c, "nilai": round(float(rata[c][key]), 2)} for c in classes if key in rata[c]]
+        if not series:
+            continue
+        items.append({"key": key, "label": info_m["label"], "max": info_m["max"], "user": round(float(row[key]), 2), "series": series})
+    return {"classes": classes, "items": items} if items else None
 
 
 def model_info():
@@ -204,12 +244,13 @@ def beranda():
 
 @app.route("/tentang")
 def tentang():
-    return page("tentang.html", "tentang")
+    return page("tentang.html", "tentang", ringkasan=_load_summary())
 
 
 @app.route("/periksa", methods=["GET", "POST"])
 def periksa():
     values, errors, result = dict(DEFAULTS), {}, None
+    compare_chart = None
     if request.method == "POST":
         values = {f["name"]: request.form.get(f["name"], "") for f in FEATURES}
         if BUNDLE is None:
@@ -221,10 +262,11 @@ def periksa():
                     result = predict_row(row)
                     result["tone"] = tone_for(BUNDLE.get("task"), result["kelas"])
                     result["catatan"] = TONE_NOTES[(BUNDLE.get("task", "multiclass"), result["tone"])]
+                    compare_chart = _build_compare_chart(row)
                 except Exception as exc:
                     errors["_model"] = f"Prediksi gagal: {exc}"
     return page("periksa.html", "periksa", features=FEATURES, groups=GROUPS, values=values, errors=errors,
-                result=result, presets={"default": DEFAULTS, "risk": RISK_PRESET})
+                result=result, compare_chart=compare_chart, presets={"default": DEFAULTS, "risk": RISK_PRESET})
 
 
 @app.route("/latih")
@@ -309,6 +351,15 @@ def api_train():
 @app.route("/api/train/status")
 def api_train_status():
     return jsonify(JOB.status())
+
+
+@app.route("/api/results")
+def api_results():
+    data = _load_summary()
+    if not data:
+        return jsonify({"available": False})
+    data["available"] = True
+    return jsonify(data)
 
 
 @app.route("/api/train/cancel", methods=["POST"])

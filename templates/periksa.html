@@ -57,6 +57,10 @@ content %}
       {% endfor %}
     </div>
     {% endif %}
+    {% if compare_chart %}
+    <div class="compare-box" id="compare-chart"></div>
+    <script type="application/json" id="compare-data">{{ compare_chart|tojson }}</script>
+    {% endif %}
     <p class="result-f">
       <a href="{{ url_for('tentang') }}#keterbatasan"
         >Baca keterbatasan model</a

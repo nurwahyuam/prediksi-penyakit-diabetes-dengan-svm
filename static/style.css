@@ -1237,3 +1237,221 @@ code {
   background: color-mix(in srgb, var(--ok) 14%, transparent);
   font-weight: 700;
 }
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+.chart-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.chart-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+.chart-head select {
+  width: auto;
+  min-width: 170px;
+  max-width: 100%;
+  padding: 6px 34px 6px 10px;
+  font-size: 0.85rem;
+}
+.mbar-axis {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 0 56px 6px 190px;
+  font-size: 0.74rem;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.mbar-axis span:last-child {
+  text-align: right;
+}
+.mbar-list {
+  display: grid;
+  gap: 8px;
+}
+.mbar-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.83rem;
+}
+.mbar-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mbar-row.is-chosen .mbar-name {
+  font-weight: 700;
+  color: var(--ok);
+}
+.mbar-track {
+  height: 14px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--mut) 18%, transparent);
+  overflow: hidden;
+}
+.mbar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--brand);
+}
+.mbar-row.is-chosen .mbar-fill {
+  background: var(--ok);
+}
+.mbar-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--mut);
+}
+.cm-wrap {
+  overflow-x: auto;
+}
+.cm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.84rem;
+}
+.cm-table th {
+  font-weight: 700;
+  padding: 6px 8px;
+  text-align: center;
+  color: var(--mut);
+}
+.cm-table th.cm-corner {
+  text-align: left;
+  font-size: 0.78rem;
+}
+.cm-cell {
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand) calc(var(--alpha, 0.1) * 100%), var(--surface));
+  border: 1px solid var(--line);
+}
+.cm-cell.cm-diag {
+  background: color-mix(in srgb, var(--ok) calc(var(--alpha, 0.1) * 100%), var(--surface));
+}
+.cm-cell b {
+  display: block;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.cm-cell small {
+  color: var(--mut);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.compare-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.cmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--mut);
+}
+.cmp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cmp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.cmp-dot.c-user,
+.cmp-fill.c-user {
+  background: var(--brand);
+}
+.cmp-dot.c-0,
+.cmp-fill.c-0 {
+  background: var(--ok);
+}
+.cmp-dot.c-1,
+.cmp-fill.c-1 {
+  background: var(--warn);
+}
+.cmp-dot.c-2,
+.cmp-fill.c-2 {
+  background: var(--bad);
+}
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+}
+.cmp-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.cmp-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+.cmp-bar-row {
+  display: grid;
+  grid-template-columns: 98px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  margin: 5px 0;
+  font-size: 0.79rem;
+}
+.cmp-lbl {
+  color: var(--mut);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmp-track {
+  height: 9px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--mut) 18%, transparent);
+  overflow: hidden;
+}
+.cmp-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+.cmp-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--mut);
+}
+@media (max-width: 640px) {
+  .mbar-axis {
+    display: none;
+  }
+  .mbar-row {
+    grid-template-columns: 120px 1fr 44px;
+  }
+  .cmp-grid {
+    grid-template-columns: 1fr;
+  }
+}

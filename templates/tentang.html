@@ -35,6 +35,40 @@
     <li><b>Analisis</b> perbandingan model dan kesimpulan</li>
   </ol>
 
+  {% if ringkasan and ringkasan.summary and ringkasan.summary.rata_fitur %}
+  <h2>Rata-rata Indikator per Kelas</h2>
+  <div id="tentang-means" class="chart-card"></div>
+  {% endif %}
+
+  {% if ringkasan and ringkasan.results %}
+  <h2>Grafik Perbandingan Model</h2>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>Metrik Evaluasi</h3>
+        <select id="tentang-metric" aria-label="Pilih metrik">
+          <option value="Macro_F1">Macro-F1</option>
+          <option value="Balanced_Acc">Balanced Accuracy</option>
+          <option value="ROC_AUC">ROC-AUC</option>
+          <option value="Accuracy">Accuracy</option>
+        </select>
+      </div>
+      <div id="tentang-models" class="chart-box"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>Confusion Matrix</h3>
+        <select id="tentang-cm-model" aria-label="Pilih model"></select>
+      </div>
+      <div id="tentang-cm" class="chart-box"></div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if ringkasan %}
+  <script type="application/json" id="ringkasan-data">{{ ringkasan|tojson }}</script>
+  {% endif %}
+
   {% if info %}
   <h2>Model yang aktif pada aplikasi</h2>
   <p><strong>{{ info.nama }}</strong></p>

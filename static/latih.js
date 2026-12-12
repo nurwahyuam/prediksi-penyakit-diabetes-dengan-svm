@@ -70,6 +70,9 @@
     });
     setText($('res-chosen'), 'Model terpilih untuk aplikasi: ' + res.chosen + ' (kriteria ' + res.select_by.replace(/_/g, ' ') +
       '). Total waktu ' + res.total_seconds + ' detik.');
+    if (window.AppCharts) {
+      window.AppCharts.bindModelPanel(res, $('chart-metric'), $('chart-models'), $('chart-cm-model'), $('chart-cm'));
+    }
     $('res').hidden = false;
   }
 
@@ -90,6 +93,12 @@
 
   loadDataset();
   fetch('/api/train/status').then(function (r) { return r.json(); }).then(function (s) {
-    if (s.state === 'running') { $('run').hidden = false; $('btn-start').disabled = true; $('btn-cancel').hidden = false; poll(); timer = setInterval(poll, 1500); }
+    if (s.state === 'running') {
+      $('run').hidden = false; $('btn-start').disabled = true; $('btn-cancel').hidden = false; poll(); timer = setInterval(poll, 1500);
+    } else {
+      fetch('/api/results').then(function (r) { return r.json(); }).then(function (res) {
+        if (res && res.available && res.results && res.results.length) { renderResults(res); }
+      });
+    }
   });
 })();
