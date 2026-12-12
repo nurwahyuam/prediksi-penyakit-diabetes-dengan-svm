@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}DiabetesSVM{% endblock %} · Deteksi Status Diabetes dengan SVM</title>
   <meta name="description" content="Demo penelitian deteksi status diabetes dengan Support Vector Machine berdasarkan data BRFSS 2015.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -15,14 +25,25 @@
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3c4.8 6.3 9 10.4 9 15.2A9 9 0 0 1 7 18.2C7 13.4 11.2 9.3 16 3z" fill="currentColor"/><path d="M12.2 18.5a4 4 0 0 0 3.5 3.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
       <span>Diabetes<b>SVM</b></span>
     </a>
-    <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav id="menu" class="menu" aria-label="Navigasi utama">
-      <a href="{{ url_for('beranda') }}" {% if active == 'beranda' %}aria-current="page"{% endif %}>Beranda</a>
-      <a href="{{ url_for('periksa') }}" {% if active == 'periksa' %}aria-current="page"{% endif %}>Periksa</a>
-      {% if allow_train %}<a href="{{ url_for('latih') }}" {% if active == 'latih' %}aria-current="page"{% endif %}>Latih model</a>{% endif %}
-      <a href="{{ url_for('tentang') }}" {% if active == 'tentang' %}aria-current="page"{% endif %}>Tentang penelitian</a>
-      <a class="btn btn-sm" href="{{ url_for('periksa') }}">Mulai periksa</a>
-    </nav>
+    <div class="nav-end">
+      <nav id="menu" class="menu" aria-label="Navigasi utama">
+        <a href="{{ url_for('beranda') }}" {% if active == 'beranda' %}aria-current="page"{% endif %}>Beranda</a>
+        <a href="{{ url_for('periksa') }}" {% if active == 'periksa' %}aria-current="page"{% endif %}>Periksa</a>
+        {% if allow_train %}<a href="{{ url_for('latih') }}" {% if active == 'latih' %}aria-current="page"{% endif %}>Latih model</a>{% endif %}
+        <a href="{{ url_for('tentang') }}" {% if active == 'tentang' %}aria-current="page"{% endif %}>Tentang penelitian</a>
+        <a class="btn btn-sm" href="{{ url_for('periksa') }}">Mulai periksa</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema tampilan" title="Ganti tampilan gelap/terang">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+      <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 

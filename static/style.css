@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #f7f9fc;
   --surface: #fff;
   --ink: #0f1b2d;
@@ -18,8 +19,29 @@
   --shadow: 0 10px 30px rgba(15, 27, 45, 0.08);
   --r: 16px;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c111b;
+  --surface: #141b29;
+  --ink: #e9eef7;
+  --mut: #9aa7bd;
+  --line: #26314a;
+  --brand: #8b8cf8;
+  --brand-d: #a5a6fa;
+  --teal: #2dd4bf;
+  --ok: #2dd4bf;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --ok-bg: #0f2a2a;
+  --warn-bg: #2d2310;
+  --bad-bg: #2f1618;
+  --hero-a: #172037;
+  --hero-b: #10262b;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0c111b;
     --surface: #141b29;
     --ink: #e9eef7;
@@ -149,6 +171,51 @@ svg {
 .menu a[aria-current="page"] {
   color: var(--brand);
   background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+.theme-toggle:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.theme-toggle .icon-sun {
+  display: none;
+}
+.theme-toggle .icon-moon {
+  display: block;
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
 }
 .burger {
   display: none;
@@ -681,8 +748,11 @@ select {
   background-size: 16px 16px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a677d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
+:root[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa7bd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
 @media (prefers-color-scheme: dark) {
-  select {
+  :root:not([data-theme="light"]) select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa7bd' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   }
 }

@@ -1,4 +1,42 @@
 (function () {
+  // Pengaturan tema gelap & terang
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function activeTheme() {
+    var attr = root.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+    return darkQuery && darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function syncThemeButton(theme) {
+    if (!themeBtn) return;
+    var isDark = theme === 'dark';
+    var label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  }
+
+  if (themeBtn) {
+    syncThemeButton(activeTheme());
+    themeBtn.addEventListener('click', function () {
+      var next = activeTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeButton(next);
+    });
+  }
+
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener('change', function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) syncThemeButton(activeTheme());
+    });
+  }
+
   // Menu mobile
   var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
   if (burger && menu) {
